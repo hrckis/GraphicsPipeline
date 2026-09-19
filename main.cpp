@@ -22,18 +22,41 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-float rotationAngle = 0.f;
-float rotationSpeed = 50.f;
+float angle = 0.f;
+float speed = 50.f;
+bool rotate = false;
+
+float X = 0.f;
+float Y = 0.f;
+float Z = 1.f;
 
 static void error_callback(int error, const char* description) { fputs(description, stderr); }
 
 static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
-	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
+	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
 		glfwSetWindowShouldClose(window, GL_TRUE);
+	}
 
-	if (key == GLFW_KEY_SPACE && action == GLFW_PRESS)
-		rotationSpeed = -rotationSpeed;
+	if (key == GLFW_KEY_SPACE && action == GLFW_PRESS) {
+		speed = -speed;
+	}
+
+	if (key == GLFW_KEY_X && action == GLFW_PRESS) {
+		X = 1.f; Y = 0.f; Z = 0.f;
+	}
+
+	if (key == GLFW_KEY_Y && action == GLFW_PRESS) {
+		X = 0.f; Y = 1.f; Z = 0.f;
+	}
+
+	if (key == GLFW_KEY_Z && action == GLFW_PRESS) {
+		X = 0.f; Y = 0.f; Z = 1.f;
+	}
+
+	if (key == GLFW_KEY_C && action == GLFW_PRESS) {
+		rotate = !rotate;
+	}
 
 	printf("key_callback [%d,%d,%d,%d] \n", key, scancode, action, mods);
 }
@@ -91,7 +114,9 @@ int main(void)
 		printf("Failed to initialize OpenGL context\n");
 		exit(EXIT_FAILURE);
 	}
-	printf("OpenGL %d.%d\n", GLAD_VERSION_MAJOR(version), GLAD_VERSION_MINOR(version));
+
+	// Successfully loaded OpenGL
+	printf("Loaded OpenGL %d.%d\n", GLAD_VERSION_MAJOR(version), GLAD_VERSION_MINOR(version));
 
 	glfwSwapInterval(1);
 
@@ -111,7 +136,7 @@ int main(void)
 
 	int width, height;
 	glfwGetFramebufferSize(window, &width, &height);
-	float ratio = width / (float)height;
+	float ratio = (float)(width) / (float)(height);
 	glViewport(0, 0, width, height);
 
 
@@ -131,9 +156,15 @@ int main(void)
 		double currentTime = glfwGetTime();
 		float deltaTime = (float)(currentTime - lastTime);
 		lastTime = currentTime;
-
-		rotationAngle += rotationSpeed * deltaTime;
-		glRotatef(rotationAngle, 0.f, 0.f, 1.f);
+		angle += speed * deltaTime;
+				
+		if (rotate) {
+			glTranslatef(-0.5f, -0.5f, 0.f);
+			glRotatef(angle, X, Y, Z);
+			glTranslatef(0.5f, 0.5f, 0.f);
+		} else {
+			glRotatef(angle, X, Y, Z);
+		}
 
 		glBegin(GL_QUADS);
 			glColor3f(1.f, 0.f, 0.f);

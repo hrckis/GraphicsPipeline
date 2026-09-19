@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="GraphicsPipeline.vcxproj" />
+  <Project Path="GraphicsPipeline.vcxproj" Id="37030fe9-799e-43e8-8021-a111d672f831" />
 </Solution>
