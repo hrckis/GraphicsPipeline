@@ -5,11 +5,22 @@
  * Description:  Fixed Function Pipeline.
  */
 
- // Include GLAD
+ //Include GLAD  
+ //Only define this in one file
+#define GLAD_GL_IMPLEMENTATION
 #include <glad/gl.h>
 
 // Include GLFW  
 #include <GLFW/glfw3.h>  
+
+//Include the standard C++ headers  
+#include <stdlib.h>
+#include <stdio.h>
+#include <fstream>
+#include <string>
+#include <iterator>
+#include <iostream>
+#include <vector>
 
 // Include GLM  
 #include <glm/vec3.hpp> // glm::vec3
@@ -18,17 +29,55 @@
 #include <glm/gtc/matrix_transform.hpp> // glm::translate, glm::rotate, glm::scale, glm::perspective
 #include <glm/gtc/type_ptr.hpp> // glm::value_ptr
 
-// Include the standard C++ headers  
-#include <stdlib.h>
-#include <stdio.h>
+#include "Models/sphere.h"
+#include "Models/tree.h"
+#include "Models/gift.h"
+#include "Models/suzi_flat.h"
+#include "Models/suzi_smooth.h"
 
-float angle = 0.f;
-float speed = 50.f;
-bool rotate = false;
+GLuint createShaderFromFile(GLenum shaderType, const char* shaderFile)
+{
+	// Creates an empty shader
+	GLuint shaderID = glCreateShader(shaderType);
 
-float X = 0.f;
-float Y = 0.f;
-float Z = 1.f;
+	if (shaderID == 0)
+	{
+		std::cout << "Unable to create shader" << std::endl;
+		exit(EXIT_FAILURE);
+	}
+
+	//Loading the contents of a file into a variable
+	std::ifstream file(shaderFile);
+	if (!file.is_open())
+	{
+		std::cout << "Unable to open file " << shaderFile << std::endl;
+		glDeleteShader(shaderID);
+		exit(-1);
+	}
+	std::string shaderCode((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+
+	// Set the shader source code
+	const char* source = shaderCode.c_str();
+	glShaderSource(shaderID, 1, &source, nullptr);
+
+	// Compile the shader source code
+	glCompileShader(shaderID);
+
+	// Check specialization/compilation status
+	GLint success;
+	glGetShaderiv(shaderID, GL_COMPILE_STATUS, &success);
+	if (!success)
+	{
+		char infoLog[1024];
+		glGetShaderInfoLog(shaderID, sizeof(infoLog), nullptr, infoLog);
+		std::cout
+			<< "Shader failed:\n"
+			<< infoLog << std::endl;
+		glDeleteShader(shaderID);
+		exit(1);
+	}
+	return shaderID;
+}
 
 static void error_callback(int error, const char* description) { fputs(description, stderr); }
 
@@ -36,26 +85,6 @@ static void key_callback(GLFWwindow* window, int key, int scancode, int action, 
 {
 	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
 		glfwSetWindowShouldClose(window, GL_TRUE);
-	}
-
-	if (key == GLFW_KEY_SPACE && action == GLFW_PRESS) {
-		speed = -speed;
-	}
-
-	if (key == GLFW_KEY_X && action == GLFW_PRESS) {
-		X = 1.f; Y = 0.f; Z = 0.f;
-	}
-
-	if (key == GLFW_KEY_Y && action == GLFW_PRESS) {
-		X = 0.f; Y = 1.f; Z = 0.f;
-	}
-
-	if (key == GLFW_KEY_Z && action == GLFW_PRESS) {
-		X = 0.f; Y = 0.f; Z = 1.f;
-	}
-
-	if (key == GLFW_KEY_C && action == GLFW_PRESS) {
-		rotate = !rotate;
 	}
 
 	printf("key_callback [%d,%d,%d,%d] \n", key, scancode, action, mods);
@@ -76,8 +105,6 @@ static void button_callback(GLFWwindow* window, int button, int action, int mode
 	if (action == GLFW_PRESS) printf("button_callback [%d,%d,%d]\n", button, action, mode);
 }
 
-
-
 // GLM test
 
 // Projection matrix : 45� Field of View, 4:3 ratio, display range : 0.1 unit <-> 100 units
@@ -92,8 +119,6 @@ glm::mat4 View = glm::lookAt(
 // Model matrix : an identity matrix (model will be at the origin)
 glm::mat4 Model = glm::mat4(1.0f);
 
-
-
 int main(void)
 {
 	GLFWwindow* window;
@@ -101,24 +126,67 @@ int main(void)
 
 	if (!glfwInit())
 		exit(EXIT_FAILURE);
-	window = glfwCreateWindow(640, 480, "ZPG", NULL, NULL);
+
+	//Initialization of a specific version
+	/*
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+	glfwWindowHint(GLFW_OPENGL_PROFILE,
+	GLFW_OPENGL_CORE_PROFILE);  //*/
+
+	window = glfwCreateWindow(800, 600, "ZPG", NULL, NULL);
 	if (!window)
 	{
 		glfwTerminate();
 		exit(EXIT_FAILURE);
 	}
-	glfwMakeContextCurrent(window);
 
-	int version = gladLoadGL(glfwGetProcAddress);
-	if (version == 0) {
-		printf("Failed to initialize OpenGL context\n");
-		exit(EXIT_FAILURE);
+	glfwMakeContextCurrent(window);
+	glfwSwapInterval(1);
+
+	// Initialize GLAD and load OpenGL function pointers
+	if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress))
+	{
+		printf("GLAD initialization failed\n");
+		return -1;
 	}
 
-	// Successfully loaded OpenGL
-	printf("Loaded OpenGL %d.%d\n", GLAD_VERSION_MAJOR(version), GLAD_VERSION_MINOR(version));
+	// Get version info
+	printf("OpenGL Version: %s\n", glGetString(GL_VERSION));
+	printf("Vendor %s\n", glGetString(GL_VENDOR));
+	printf("Renderer %s\n", glGetString(GL_RENDERER));
+	printf("GLSL %s\n", glGetString(GL_SHADING_LANGUAGE_VERSION));
+	int major, minor, revision;
+	glfwGetVersion(&major, &minor, &revision);
+	printf("Using GLFW %i.%i.%i\n", major, minor, revision);
 
-	glfwSwapInterval(1);
+	//vertex buffer object (VBO)
+	GLuint VBO = 0;
+	glGenBuffers(1, &VBO); // generate the VBO
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(tree), tree, GL_STATIC_DRAW);
+
+	//Vertex Array Object (VAO)
+	GLuint VAO = 0;
+	glGenVertexArrays(1, &VAO); //generate the VAO
+	glBindVertexArray(VAO); //bind the VAO
+	glEnableVertexAttribArray(0); //enable vertex attributes
+	glEnableVertexAttribArray(1);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	// index, number of components, data type, normalized, vertex stride, offset
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (GLvoid*)0);
+	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (GLvoid*)(3 * sizeof(float)));
+
+	// Create and compile the vertex and fragment shaders
+	GLuint vertexShader = createShaderFromFile(GL_VERTEX_SHADER, "Shaders/basic.vert");
+	GLuint fragmentShader = createShaderFromFile(GL_FRAGMENT_SHADER, "Shaders/basic.frag");
+
+	//Create and link the shader program 
+	GLuint shaderProgram = glCreateProgram();
+	glAttachShader(shaderProgram, fragmentShader);
+	glAttachShader(shaderProgram, vertexShader);
+	glLinkProgram(shaderProgram);
 
 	// Sets the key callback
 	glfwSetKeyCallback(window, key_callback);
@@ -133,51 +201,19 @@ int main(void)
 
 	glfwSetWindowSizeCallback(window, window_size_callback);
 
-
-	int width, height;
-	glfwGetFramebufferSize(window, &width, &height);
-	float ratio = (float)(width) / (float)(height);
-	glViewport(0, 0, width, height);
-
-
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	glOrtho(-ratio, ratio, -1.f, 1.f, 1.f, -1.f);
-
-	double lastTime = glfwGetTime();
-
+	glEnable(GL_DEPTH_TEST); //Do depth comparisons and update the depth buffer.
 	while (!glfwWindowShouldClose(window))
 	{
-		glClear(GL_COLOR_BUFFER_BIT);
+		// Clear color and depth buffer
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		glUseProgram(shaderProgram);
+		glBindVertexArray(VAO);
 
-		glMatrixMode(GL_MODELVIEW);
-		glLoadIdentity();
+		// Draw a triangles
+		glDrawArrays(GL_TRIANGLES, 0, 92814); //mode,first,count
 
-		double currentTime = glfwGetTime();
-		float deltaTime = (float)(currentTime - lastTime);
-		lastTime = currentTime;
-		angle += speed * deltaTime;
-				
-		if (rotate) {
-			glTranslatef(-0.5f, -0.5f, 0.f);
-			glRotatef(angle, X, Y, Z);
-			glTranslatef(0.5f, 0.5f, 0.f);
-		} else {
-			glRotatef(angle, X, Y, Z);
-		}
-
-		glBegin(GL_QUADS);
-			glColor3f(1.f, 0.f, 0.f);
-			glVertex3f(-0.5f, -0.5f, 0.f);
-			glColor3f(0.f, 1.f, 0.f);
-			glVertex3f(-0.5f, 0.5f, 0.f);
-			glColor3f(0.f, 0.f, 1.f);
-			glVertex3f(0.5f, 0.5f, 0.f);
-			glColor3f(1.f, 1.f, 0.f);
-			glVertex3f(0.5f, -0.5f, 0.f);
-		glEnd();
+		// Display the rendered frame and process events
 		glfwSwapBuffers(window);
-
 		glfwPollEvents();
 	}
 	glfwDestroyWindow(window);
