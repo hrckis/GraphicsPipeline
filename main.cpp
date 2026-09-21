@@ -5,15 +5,15 @@
  * Description:  Fixed Function Pipeline.
  */
 
- //Include GLAD  
- //Only define this in one file
+// Include GLAD  
+// Only define this in one file
 #define GLAD_GL_IMPLEMENTATION
 #include <glad/gl.h>
 
 // Include GLFW  
 #include <GLFW/glfw3.h>  
 
-//Include the standard C++ headers  
+// Include the standard C++ headers  
 #include <stdlib.h>
 #include <stdio.h>
 #include <fstream>
@@ -46,7 +46,7 @@ GLuint createShaderFromFile(GLenum shaderType, const char* shaderFile)
 		exit(EXIT_FAILURE);
 	}
 
-	//Loading the contents of a file into a variable
+	// Loading the contents of a file into a variable
 	std::ifstream file(shaderFile);
 	if (!file.is_open())
 	{
@@ -107,7 +107,7 @@ static void button_callback(GLFWwindow* window, int button, int action, int mode
 
 // GLM test
 
-// Projection matrix : 45� Field of View, 4:3 ratio, display range : 0.1 unit <-> 100 units
+// Projection matrix : 45 Field of View, 4:3 ratio, display range : 0.1 unit <-> 100 units
 glm::mat4 Projection = glm::perspective(45.0f, 4.0f / 3.0f, 0.01f, 100.0f);
 
 // Camera matrix
@@ -127,7 +127,7 @@ int main(void)
 	if (!glfwInit())
 		exit(EXIT_FAILURE);
 
-	//Initialization of a specific version
+	// Initialization of a specific version
 	/*
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -161,17 +161,17 @@ int main(void)
 	glfwGetVersion(&major, &minor, &revision);
 	printf("Using GLFW %i.%i.%i\n", major, minor, revision);
 
-	//vertex buffer object (VBO)
+	// Vertex Buffer Object (VBO)
 	GLuint VBO = 0;
 	glGenBuffers(1, &VBO); // generate the VBO
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBufferData(GL_ARRAY_BUFFER, sizeof(tree), tree, GL_STATIC_DRAW);
 
-	//Vertex Array Object (VAO)
+	// Vertex Array Object (VAO)
 	GLuint VAO = 0;
-	glGenVertexArrays(1, &VAO); //generate the VAO
-	glBindVertexArray(VAO); //bind the VAO
-	glEnableVertexAttribArray(0); //enable vertex attributes
+	glGenVertexArrays(1, &VAO); // generate the VAO
+	glBindVertexArray(VAO); // bind the VAO
+	glEnableVertexAttribArray(0); // enable vertex attributes
 	glEnableVertexAttribArray(1);
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	// index, number of components, data type, normalized, vertex stride, offset
@@ -182,7 +182,7 @@ int main(void)
 	GLuint vertexShader = createShaderFromFile(GL_VERTEX_SHADER, "Shaders/basic.vert");
 	GLuint fragmentShader = createShaderFromFile(GL_FRAGMENT_SHADER, "Shaders/basic.frag");
 
-	//Create and link the shader program 
+	// Create and link the shader program 
 	GLuint shaderProgram = glCreateProgram();
 	glAttachShader(shaderProgram, fragmentShader);
 	glAttachShader(shaderProgram, vertexShader);
@@ -201,7 +201,7 @@ int main(void)
 
 	glfwSetWindowSizeCallback(window, window_size_callback);
 
-	glEnable(GL_DEPTH_TEST); //Do depth comparisons and update the depth buffer.
+	glEnable(GL_DEPTH_TEST); // Do depth comparisons and update the depth buffer.
 	while (!glfwWindowShouldClose(window))
 	{
 		// Clear color and depth buffer
@@ -210,7 +210,7 @@ int main(void)
 		glBindVertexArray(VAO);
 
 		// Draw a triangles
-		glDrawArrays(GL_TRIANGLES, 0, 92814); //mode,first,count
+		glDrawArrays(GL_TRIANGLES, 0, 92814); // mode,first,count
 
 		// Display the rendered frame and process events
 		glfwSwapBuffers(window);
