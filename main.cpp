@@ -55,6 +55,16 @@ GLuint createShaderFromFile(GLenum shaderType, const char* shaderFile)
 	return shaderID;
 }
 
+float points[] = {
+	-0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,
+	-0.5f, -0.5f, 0.0f,   1.0f, 1.0f, 0.0f,
+	 0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,
+
+	 -0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,
+	  0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,
+	  0.5f,  0.5f, 0.0f,   0.0f, 1.0f, 0.0f
+};
+
 int main(void)
 {
 	glfwSetErrorCallback(error_callback);
@@ -92,10 +102,28 @@ int main(void)
 	glAttachShader(shaderProgram, fragmentShader);
 	glLinkProgram(shaderProgram);
 
+	GLuint VBO = 0;
+	glGenBuffers(1, &VBO);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(points), points, GL_STATIC_DRAW);
+
+	GLuint VAO = 0;
+	glGenVertexArrays(1, &VAO);
+	glBindVertexArray(VAO);
+	glEnableVertexAttribArray(0);
+	glEnableVertexAttribArray(1);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (GLvoid*)0);
+	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (GLvoid*)(3 * sizeof(float)));
+
 	glEnable(GL_DEPTH_TEST); 
 	while (!glfwWindowShouldClose(window))
 	{
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+		glUseProgram(shaderProgram);
+		glBindVertexArray(VAO);
+		glDrawArrays(GL_TRIANGLES, 0, sizeof(points) / (6 * sizeof(float)));
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();

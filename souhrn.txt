@@ -1,0 +1,5 @@
+1.  programovatelná pipeline s GLAD, vertex a fragment shader načtené ze souboru, 
+	pozice a barva vrcholů nahraná přes VBO a načtená přes VAO, vykreslení trojúhelníku
+2.  odebral jsem z fragment shaderu ; aplikace se nespustí a v konzoli je výpis Shader failed
+3.  čtverec je složen ze dvou trojúhelníků, vykresleny přes glDrawArrays (počet vrcholů - 6, upraveno pole points), žlutá barva pomocí RGB (1,1,0)
+4.  
