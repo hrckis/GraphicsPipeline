@@ -56,6 +56,33 @@
     <None Include="Shaders\square.vert">
       <Filter>Shaders</Filter>
     </None>
+    <None Include="Shaders\normal.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\tree.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\suzi_smooth.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\suzi_flat.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\bushes.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\gift.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\plain.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\red.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\green.frag">
+      <Filter>Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Models\bushes.h">

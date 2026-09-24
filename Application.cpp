@@ -5,6 +5,12 @@
 
 #include "Models/square.h"
 #include "Models/sphere.h"
+#include "Models/tree.h"
+#include "Models/gift.h"
+#include "Models/suzi_flat.h"
+#include "Models/suzi_smooth.h"
+#include "Models/bushes.h"
+#include "Models/plain.h"
 
 void Application::error_callback(int error, const char* description)
 {
@@ -59,13 +65,25 @@ void Application::initialization()
 void Application::createShaders()
 {
 	shaderPrograms.push_back(new ShaderProgram("Shaders/square.vert", "Shaders/basic.frag"));
-	shaderPrograms.push_back(new ShaderProgram("Shaders/sphere.vert", "Shaders/basic.frag"));
+	shaderPrograms.push_back(new ShaderProgram("Shaders/sphere.vert", "Shaders/normal.frag"));
+	shaderPrograms.push_back(new ShaderProgram("Shaders/tree.vert", "Shaders/red.frag"));
+	shaderPrograms.push_back(new ShaderProgram("Shaders/gift.vert", "Shaders/normal.frag"));
+	shaderPrograms.push_back(new ShaderProgram("Shaders/suzi_flat.vert", "Shaders/basic.frag"));
+	shaderPrograms.push_back(new ShaderProgram("Shaders/suzi_smooth.vert", "Shaders/normal.frag"));
+	shaderPrograms.push_back(new ShaderProgram("Shaders/bushes.vert", "Shaders/green.frag"));
+	shaderPrograms.push_back(new ShaderProgram("Shaders/plain.vert", "Shaders/basic.frag"));
 }
 
 void Application::createModels()
 {
 	models.push_back(new Model(square, sizeof(square)));
 	models.push_back(new Model(sphere, sizeof(sphere)));
+	models.push_back(new Model(tree, sizeof(tree)));
+	models.push_back(new Model(gift, sizeof(gift)));
+	models.push_back(new Model(suziFlat, sizeof(suziFlat)));
+	models.push_back(new Model(suziSmooth, sizeof(suziSmooth)));
+	models.push_back(new Model(bushes, sizeof(bushes)));
+	models.push_back(new Model(plain, sizeof(plain)));
 }
 
 void Application::run()
