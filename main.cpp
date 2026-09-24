@@ -12,6 +12,7 @@
 #include "Models/sphere.h"
 
 #include "Shader.h"
+#include "ShaderProgram.h"
 
 static void error_callback(int error, const char* description) { fputs(description, stderr); }
 
@@ -60,13 +61,7 @@ int main(void)
     printf("Renderer %s\n", glGetString(GL_RENDERER));
     printf("GLSL %s\n", glGetString(GL_SHADING_LANGUAGE_VERSION));
 
-    Shader vertexShader(GL_VERTEX_SHADER, "Shaders/basic.vert");
-    Shader fragmentShader(GL_FRAGMENT_SHADER, "Shaders/basic.frag");
-
-    GLuint shaderProgram = glCreateProgram();
-    glAttachShader(shaderProgram, vertexShader.getId());
-    glAttachShader(shaderProgram, fragmentShader.getId());
-    glLinkProgram(shaderProgram);
+    ShaderProgram shaderProgram("Shaders/basic.vert", "Shaders/basic.frag");
 
     // QUAD
     GLuint VBO = 0;
@@ -102,7 +97,7 @@ int main(void)
     {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        glUseProgram(shaderProgram);
+        shaderProgram.use();
         glBindVertexArray(VAO);
         glDrawArrays(GL_TRIANGLES, 0, sizeof(points) / (6 * sizeof(float)));
         glBindVertexArray(sphereVAO);
