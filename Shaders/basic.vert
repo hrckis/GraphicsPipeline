@@ -8,5 +8,5 @@ out vec3 vertexColor;
 void main()
 {
     vertexColor = color;
-    gl_Position = vec4(position, 1.0);
+    gl_Position = vec4(0.7 * position, 1.0);
 }
