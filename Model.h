@@ -3,7 +3,6 @@
 #include <glad/gl.h>
 #include <cstddef>
 
-// Model - kombinace VBO + VAO
 class Model
 {
 public:

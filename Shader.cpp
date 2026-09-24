@@ -8,6 +8,7 @@
 
 Shader::Shader(GLenum shaderType, const char* shaderFile)
 {
+	//Creates an empty shader
 	id = glCreateShader(shaderType);
 	if (id == 0)
 	{
@@ -15,6 +16,7 @@ Shader::Shader(GLenum shaderType, const char* shaderFile)
 		exit(EXIT_FAILURE);
 	}
 
+	//Loading the contents of a file into a variable
 	std::ifstream file(shaderFile);
 	if (!file.is_open())
 	{
@@ -24,10 +26,14 @@ Shader::Shader(GLenum shaderType, const char* shaderFile)
 	}
 	std::string code((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
 
+	//Set the shader source code
 	const char* source = code.c_str();
 	glShaderSource(id, 1, &source, nullptr);
+
+	//Compile the shader source code
 	glCompileShader(id);
 
+	//Check specialization/compilation status
 	GLint success;
 	glGetShaderiv(id, GL_COMPILE_STATUS, &success);
 	if (!success)
