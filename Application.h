@@ -7,6 +7,8 @@
 
 #include "ShaderProgram.h"
 #include "Model.h"
+#include "Transformation.h"
+#include "Scene.h"
 
 class Application
 {
@@ -22,6 +24,10 @@ private:
 
 	std::vector<ShaderProgram*> shaderPrograms;
 	std::vector<Model*> models;
+	std::vector<Scene*> scenes;
+
+	int activeScene;
+	int selectedObject;
 
 	static void error_callback(int error, const char* description);
 	static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);

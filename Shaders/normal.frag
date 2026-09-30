@@ -5,5 +5,5 @@ out vec4 fragColor;
 
 void main()
 {
-	fragColor = vec4(vertexColor * 0.5 + 0.5, 1.0);
+	fragColor = vec4(abs(vertexColor), 1.0);
 }

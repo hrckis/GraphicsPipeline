@@ -5,13 +5,8 @@
 
 #include "Shader.h"
 
-ShaderProgram::ShaderProgram(const char* vertexShaderPath, const char* fragmentShaderPath)
+ShaderProgram::ShaderProgram(const Shader& vertexShader, const Shader& fragmentShader)
 {
-	//Create and compile the vertex and fragment shaders
-	Shader vertexShader(GL_VERTEX_SHADER, vertexShaderPath);
-	Shader fragmentShader(GL_FRAGMENT_SHADER, fragmentShaderPath);
-
-	//Create and link the shader program 
 	id = glCreateProgram();
 	glAttachShader(id, vertexShader.getId());
 	glAttachShader(id, fragmentShader.getId());
@@ -36,7 +31,38 @@ ShaderProgram::~ShaderProgram()
 	glDeleteProgram(id);
 }
 
-void ShaderProgram::use() const
+bool ShaderProgram::setShaderProgram() const
 {
+	if (id == 0) {
+		return false;
+	}
+
 	glUseProgram(id);
+	return true;
+}
+
+GLint ShaderProgram::getUniformLocation(const char* name) const
+{
+	GLint location = glGetUniformLocation(id, name);
+	if (location == -1) {
+		std::cout << "Uniform '" << name << "' not found in shader program" << std::endl;
+	}
+
+	return location;
+}
+
+void ShaderProgram::setUniform(const char* name, float value) const
+{
+	GLint location = getUniformLocation(name);
+	if (location != -1) {
+		glUniform1f(location, value);
+	}
+}
+
+void ShaderProgram::setUniform(const char* name, const glm::vec3& value) const
+{
+	GLint location = getUniformLocation(name);
+	if (location != -1) {
+		glUniform3f(location, value.x, value.y, value.z);
+	}
 }

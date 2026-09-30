@@ -39,48 +39,33 @@
     <ClCompile Include="Shader.cpp">
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>
+    <ClCompile Include="Transformation.cpp">
+      <Filter>Zdrojové soubory</Filter>
+    </ClCompile>
+    <ClCompile Include="DrawableObject.cpp">
+      <Filter>Zdrojové soubory</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene.cpp">
+      <Filter>Zdrojové soubory</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\basic.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\basic.vert">
-      <Filter>Shaders</Filter>
-    </None>
     <None Include="Shaders\solid.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\sphere.vert">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\square.vert">
-      <Filter>Shaders</Filter>
-    </None>
     <None Include="Shaders\normal.frag">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\tree.vert">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\suzi_smooth.vert">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\suzi_flat.vert">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\bushes.vert">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\gift.vert">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\plain.vert">
       <Filter>Shaders</Filter>
     </None>
     <None Include="Shaders\red.frag">
       <Filter>Shaders</Filter>
     </None>
     <None Include="Shaders\green.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\transform.vert">
       <Filter>Shaders</Filter>
     </None>
   </ItemGroup>
@@ -120,6 +105,15 @@
     </ClInclude>
     <ClInclude Include="square.h">
       <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Transformation.h">
+      <Filter>Hlavičkové soubory</Filter>
+    </ClInclude>
+    <ClInclude Include="DrawableObject.h">
+      <Filter>Hlavičkové soubory</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>Hlavičkové soubory</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
