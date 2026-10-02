@@ -16,6 +16,7 @@
 #include "Shader.h"
 #include "DrawableObject.h"
 #include "Models/login.h"
+#include "Models/triangle.h"
 
 void Application::error_callback(int error, const char* description)
 {
@@ -57,20 +58,44 @@ void Application::key_callback(GLFWwindow* window, int key, int scancode, int ac
 
 		const float step = 0.05f;
 		float angle = glm::radians(10.0f);
-		if (mods & GLFW_MOD_SHIFT)
-			angle = -angle;
 
 		switch (key)
 		{
-			case GLFW_KEY_LEFT:        t.translate(glm::vec3(-step, 0.0f, 0.0f)); break;
-			case GLFW_KEY_RIGHT:       t.translate(glm::vec3(step, 0.0f, 0.0f));  break;
-			case GLFW_KEY_UP:          t.translate(glm::vec3(0.0f, step, 0.0f));  break;
-			case GLFW_KEY_DOWN:        t.translate(glm::vec3(0.0f, -step, 0.0f)); break;
-			case GLFW_KEY_KP_ADD:      t.scaleBy(1.1f); break;
-			case GLFW_KEY_KP_SUBTRACT: t.scaleBy(0.9f); break;
-			case GLFW_KEY_X:           t.rotate(glm::vec3(angle, 0.0f, 0.0f)); break;
-			case GLFW_KEY_Y:           t.rotate(glm::vec3(0.0f, angle, 0.0f)); break;
-			case GLFW_KEY_Z:           t.rotate(glm::vec3(0.0f, 0.0f, angle)); break;
+			case GLFW_KEY_LEFT: 
+				t.translate(glm::vec3(-step, 0.0f, 0.0f)); 
+				break;
+
+			case GLFW_KEY_RIGHT: 
+				t.translate(glm::vec3(step, 0.0f, 0.0f));  
+				break;
+
+			case GLFW_KEY_UP: 
+				t.translate(glm::vec3(0.0f, step, 0.0f));  
+				break;
+
+			case GLFW_KEY_DOWN: 
+				t.translate(glm::vec3(0.0f, -step, 0.0f)); 
+				break;
+
+			case GLFW_KEY_KP_ADD: 
+				t.scaleBy(1.1f); 
+				break;
+
+			case GLFW_KEY_KP_SUBTRACT: 
+				t.scaleBy(0.9f); 
+				break;
+
+			case GLFW_KEY_X: 
+				t.rotate(glm::vec3(angle, 0.0f, 0.0f)); 
+				break;
+
+			case GLFW_KEY_Y: 
+				t.rotate(glm::vec3(0.0f, angle, 0.0f)); 
+				break;
+
+			case GLFW_KEY_Z: 
+				t.rotate(glm::vec3(0.0f, 0.0f, angle)); 
+				break;
 		}
 	}
 }
@@ -126,11 +151,13 @@ void Application::createShaders()
 	Shader normalFragment(GL_FRAGMENT_SHADER, "Shaders/normal.frag");
 	Shader redFragment(GL_FRAGMENT_SHADER, "Shaders/red.frag");
 	Shader greenFragment(GL_FRAGMENT_SHADER, "Shaders/green.frag");
+	Shader yellowFragment(GL_FRAGMENT_SHADER, "Shaders/yellow.frag");
 
 	shaderPrograms.push_back(new ShaderProgram(transformVertex, basicFragment));
 	shaderPrograms.push_back(new ShaderProgram(transformVertex, normalFragment));
 	shaderPrograms.push_back(new ShaderProgram(transformVertex, redFragment));
 	shaderPrograms.push_back(new ShaderProgram(transformVertex, greenFragment));
+	shaderPrograms.push_back(new ShaderProgram(transformVertex, yellowFragment));
 }
 
 void Application::createModels()
@@ -139,44 +166,69 @@ void Application::createModels()
 	ShaderProgram* normal = shaderPrograms[1];
 	ShaderProgram* red = shaderPrograms[2];
 	ShaderProgram* green = shaderPrograms[3];
+	ShaderProgram* yellow = shaderPrograms[4];
 
-	Scene* scene1 = new Scene();
-
-	models.push_back(new Model(square, sizeof(square)));
-	scene1->addObject(new DrawableObject(models.back(), basic, Transformation(glm::vec3(-0.75f, 0.5f, 0.0f), 0.4f, glm::vec3(0.0f))));
-
+	Model* triangleModel = new Model(triangle, sizeof(triangle));
+	Model* squareModel = new Model(square, sizeof(square));
 	Model* sphereModel = new Model(sphere, sizeof(sphere));
-	models.push_back(sphereModel);
-	scene1->addObject(new DrawableObject(sphereModel, normal, Transformation(glm::vec3(-0.25f, 0.5f, 0.0f), 0.2f, glm::vec3(0.0f))));
+	Model* treeModel = new Model(tree, sizeof(tree));
+	Model* giftModel = new Model(gift, sizeof(gift));
+	Model* suziFlatModel = new Model(suziFlat, sizeof(suziFlat));
+	Model* suziSmoothModel = new Model(suziSmooth, sizeof(suziSmooth));
+	Model* bushesModel = new Model(bushes, sizeof(bushes));
+	Model* plainModel = new Model(plain, sizeof(plain));
+	Model* loginModel = new Model(login, sizeof(login));
 
-	models.push_back(new Model(tree, sizeof(tree)));
-	scene1->addObject(new DrawableObject(models.back(), red, Transformation(glm::vec3(0.25f, 0.25f, 0.0f), 0.08f, glm::vec3(0.0f))));
+	//Scene 1
+	Scene* triangleScene = new Scene();
+	triangleScene->addObject(new DrawableObject(triangleModel, basic, Transformation(glm::vec3(0.0f), 1.0f, glm::vec3(0.0f))));
+	scenes.push_back(triangleScene);
 
-	models.push_back(new Model(gift, sizeof(gift)));
-	scene1->addObject(new DrawableObject(models.back(), normal, Transformation(glm::vec3(0.75f, 0.5f, 0.0f), 0.7f, glm::vec3(0.0f))));
+	//Scene 2
+	Scene* sphereScene = new Scene();
+	sphereScene->addObject(new DrawableObject(sphereModel, normal, Transformation(glm::vec3(0.0f), 0.5f, glm::vec3(0.0f))));
+	scenes.push_back(sphereScene);
 
-	models.push_back(new Model(suziFlat, sizeof(suziFlat)));    
-	scene1->addObject(new DrawableObject(models.back(), basic, Transformation(glm::vec3(-0.75f, -0.5f, 0.0f), 0.15f, glm::vec3(0.0f))));
+	//Scene 3
+	Scene* forestScene = new Scene();
+	for (int i = 0; i < 6; i++)
+	{
+		float x = -0.75f + i * 0.3f;
+		float y = -0.1f;
+		float z = 0.0f; 
 
-	models.push_back(new Model(suziSmooth, sizeof(suziSmooth)));   
-	scene1->addObject(new DrawableObject(models.back(), normal, Transformation(glm::vec3(-0.25f, -0.5f, 0.0f), 0.15f, glm::vec3(0.0f))));
+		Transformation treeTransformation(glm::vec3(x, y, z), 0.06f, glm::vec3(0.0f));
+		forestScene->addObject(new DrawableObject(treeModel, green, treeTransformation));
+	}
 
-	models.push_back(new Model(bushes, sizeof(bushes)));
-	scene1->addObject(new DrawableObject(models.back(), green, Transformation(glm::vec3(0.25f, -0.65f, 0.0f), 0.7f, glm::vec3(0.0f))));
+	for (int i = 0; i < 6; i++)
+	{
+		float x = -0.6f + i * 0.3f;
+		float y = -0.5f;
+		float z = -0.5f; 
+		Transformation treeTransformation(glm::vec3(x, y, z), 0.06f, glm::vec3(0.0f));
+		forestScene->addObject(new DrawableObject(treeModel, green, treeTransformation));
+	}
 
-	models.push_back(new Model(plain, sizeof(plain)));
-	scene1->addObject(new DrawableObject(models.back(), normal, Transformation(glm::vec3(0.75f, -0.5f, 0.0f), 0.2f, glm::vec3(glm::radians(-90.0f), 0.0f, 0.0f))));
+	for (int i = 0; i < 12; i++)
+	{
+		float x = -0.9f + i * 0.165f;
+		float y = -0.7f;
+		float z = -0.7f;
+		Transformation bushTransformation(glm::vec3(x, y, z), 0.5f, glm::vec3(0.0f));
+		forestScene->addObject(new DrawableObject(bushesModel, green, bushTransformation));
+	}
+	forestScene->addObject(new DrawableObject(sphereModel, yellow, Transformation(glm::vec3(0.7f, 0.7f, 0.5f), 0.15f, glm::vec3(0.0f))));
+	scenes.push_back(forestScene);
 
-	scenes.push_back(scene1);
+	//add login to all scenes
+	for (Scene* scene : scenes)
+		scene->addObject(new DrawableObject(loginModel, normal, Transformation(glm::vec3(0.82f, -0.92f, -0.9f), 0.15f, glm::vec3(0.0f))));
 
-	Scene* scene2 = new Scene();
-	scene2->addObject(new DrawableObject(sphereModel, normal, Transformation(glm::vec3(0.0f), 0.5f, glm::vec3(0.0f))));
-	scenes.push_back(scene2);
-
-	Scene* scene3 = new Scene();
-	models.push_back(new Model(login, sizeof(login)));
-	scene3->addObject(new DrawableObject(models.back(), normal, Transformation(glm::vec3(0.0f), 0.9f, glm::vec3(0.0f))));
-	scenes.push_back(scene3);
+	//Scene 4
+	Scene* loginScene = new Scene();
+	loginScene->addObject(new DrawableObject(loginModel, normal, Transformation(glm::vec3(0.0f), 0.9f, glm::vec3(0.0f))));
+	scenes.push_back(loginScene);
 }
 
 void Application::run()

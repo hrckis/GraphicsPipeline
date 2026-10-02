@@ -24,6 +24,7 @@ Shader::Shader(GLenum shaderType, const char* shaderFile)
 		glDeleteShader(id);
 		exit(EXIT_FAILURE);
 	}
+	//read file into a string
 	std::string code((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
 
 	//Set the shader source code

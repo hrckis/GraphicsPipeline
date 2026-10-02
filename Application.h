@@ -26,8 +26,8 @@ private:
 	std::vector<Model*> models;
 	std::vector<Scene*> scenes;
 
-	int activeScene;
-	int selectedObject;
+	int activeScene = 0;
+	int selectedObject = 0;
 
 	static void error_callback(int error, const char* description);
 	static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);

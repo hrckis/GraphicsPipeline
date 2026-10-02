@@ -53,9 +53,6 @@
     <None Include="Shaders\basic.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\solid.frag">
-      <Filter>Shaders</Filter>
-    </None>
     <None Include="Shaders\normal.frag">
       <Filter>Shaders</Filter>
     </None>
@@ -66,6 +63,9 @@
       <Filter>Shaders</Filter>
     </None>
     <None Include="Shaders\transform.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\yellow.frag">
       <Filter>Shaders</Filter>
     </None>
   </ItemGroup>
@@ -114,6 +114,9 @@
     </ClInclude>
     <ClInclude Include="Scene.h">
       <Filter>Hlavičkové soubory</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\triangle.h">
+      <Filter>Models</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
