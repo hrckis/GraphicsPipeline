@@ -1,22 +1,38 @@
-#include "Application.h"
+/**
+* @file Application.cpp
+*
+* @brief Definition of the Application class.
+*
+* @author Adam Hrcek
+*
+* @login HRC0018
+*
+* @year 2026
+*/
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <glm/trigonometric.hpp>
 
-#include "Models/square.h"
-#include "Models/sphere.h"
+#include "Application.h"
 #include "Models/tree.h"
-#include "Models/gift.h"
-#include "Models/suzi_flat.h"
-#include "Models/suzi_smooth.h"
 #include "Models/bushes.h"
-#include "Models/plain.h"
-
-#include "Shader.h"
-#include "DrawableObject.h"
 #include "Models/login.h"
 #include "Models/triangle.h"
+#include "Models/moon.h"
+#include "Models/sun.h"
+#include "Models/earth.h"
+#include "Transformations/Translation.h"
+#include "Transformations/Rotation.h"
+#include "Transformations/Scale.h"
+#include "Transformations/TransformationComposite.h"
+#include "Transformations/TransformationFactory.h"
+#include "Scenes/TriangleScene.h"
+#include "Scenes/ForestScene.h"
+#include "Scenes/LoginScene.h"
+#include "Scenes/SolarSystemScene.h"
+#include "Rendering/Shader.h"
+#include "Rendering/DrawableObject.h"
 
 void Application::error_callback(int error, const char* description)
 {
@@ -54,47 +70,41 @@ void Application::key_callback(GLFWwindow* window, int key, int scancode, int ac
 			printf("Selected object: %d\n", app->selectedObject);
 		}
 
-		Transformation& t = scene->getObject(app->selectedObject)->getTransformation();
+		DrawableObject* object = scene->getObject(app->selectedObject);
+		TransformationComposite& world = object->getWorldTransformation();
+		TransformationComposite& local = object->getLocalTransformation();
 
 		const float step = 0.05f;
 		float angle = glm::radians(10.0f);
 
 		switch (key)
 		{
-			case GLFW_KEY_LEFT: 
-				t.translate(glm::vec3(-step, 0.0f, 0.0f)); 
+			case GLFW_KEY_LEFT:        
+				world.addTransformation(new Translation(glm::vec3(-step, 0.0f, 0.0f))); 
 				break;
-
-			case GLFW_KEY_RIGHT: 
-				t.translate(glm::vec3(step, 0.0f, 0.0f));  
+			case GLFW_KEY_RIGHT:       
+				world.addTransformation(new Translation(glm::vec3(step, 0.0f, 0.0f)));  
 				break;
-
-			case GLFW_KEY_UP: 
-				t.translate(glm::vec3(0.0f, step, 0.0f));  
+			case GLFW_KEY_UP:          
+				world.addTransformation(new Translation(glm::vec3(0.0f, step, 0.0f)));  
 				break;
-
-			case GLFW_KEY_DOWN: 
-				t.translate(glm::vec3(0.0f, -step, 0.0f)); 
+			case GLFW_KEY_DOWN:        
+				world.addTransformation(new Translation(glm::vec3(0.0f, -step, 0.0f))); 
 				break;
-
-			case GLFW_KEY_KP_ADD: 
-				t.scaleBy(1.1f); 
+			case GLFW_KEY_KP_ADD:      
+				local.addTransformation(new Scale(1.1f)); 
 				break;
-
 			case GLFW_KEY_KP_SUBTRACT: 
-				t.scaleBy(0.9f); 
+				local.addTransformation(new Scale(0.9f)); 
 				break;
-
-			case GLFW_KEY_X: 
-				t.rotate(glm::vec3(angle, 0.0f, 0.0f)); 
+			case GLFW_KEY_X:           
+				local.addTransformation(new Rotation(angle, glm::vec3(1.0f, 0.0f, 0.0f))); 
 				break;
-
-			case GLFW_KEY_Y: 
-				t.rotate(glm::vec3(0.0f, angle, 0.0f)); 
+			case GLFW_KEY_Y:           
+				local.addTransformation(new Rotation(angle, glm::vec3(0.0f, 1.0f, 0.0f))); 
 				break;
-
-			case GLFW_KEY_Z: 
-				t.rotate(glm::vec3(0.0f, 0.0f, angle)); 
+			case GLFW_KEY_Z:           
+				local.addTransformation(new Rotation(angle, glm::vec3(0.0f, 0.0f, 1.0f))); 
 				break;
 		}
 	}
@@ -104,7 +114,6 @@ void Application::initialization()
 {
 	glfwSetErrorCallback(error_callback);
 	
-	//Initialize GLFW
 	if (!glfwInit())
 		exit(EXIT_FAILURE);
 
@@ -123,14 +132,12 @@ void Application::initialization()
 	activeScene = 0;
 	selectedObject = 0;
 
-	//Initialize GLAD and load OpenGL function pointers
 	if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress))
 	{
 		printf("GLAD initialization failed\n");
 		exit(EXIT_FAILURE);
 	}
 
-	//Get version info
 	printf("OpenGL Version: %s\n", glGetString(GL_VERSION));
 	printf("Vendor %s\n", glGetString(GL_VENDOR));
 	printf("Renderer %s\n", glGetString(GL_RENDERER));
@@ -139,102 +146,58 @@ void Application::initialization()
 	glfwGetVersion(&major, &minor, &revision);
 	printf("Using GLFW %i.%i.%i\n", major, minor, revision);
 
-	//Do depth comparisons and update the depth buffer.
 	glEnable(GL_DEPTH_TEST);
 }
 
 void Application::createShaders()
 {
 	Shader transformVertex(GL_VERTEX_SHADER, "Shaders/transform.vert");
-
 	Shader basicFragment(GL_FRAGMENT_SHADER, "Shaders/basic.frag");
 	Shader normalFragment(GL_FRAGMENT_SHADER, "Shaders/normal.frag");
 	Shader redFragment(GL_FRAGMENT_SHADER, "Shaders/red.frag");
 	Shader greenFragment(GL_FRAGMENT_SHADER, "Shaders/green.frag");
 	Shader yellowFragment(GL_FRAGMENT_SHADER, "Shaders/yellow.frag");
 
-	shaderPrograms.push_back(new ShaderProgram(transformVertex, basicFragment));
-	shaderPrograms.push_back(new ShaderProgram(transformVertex, normalFragment));
-	shaderPrograms.push_back(new ShaderProgram(transformVertex, redFragment));
-	shaderPrograms.push_back(new ShaderProgram(transformVertex, greenFragment));
-	shaderPrograms.push_back(new ShaderProgram(transformVertex, yellowFragment));
+	resources.addShaderProgram("basic", new ShaderProgram(transformVertex, basicFragment));
+	resources.addShaderProgram("normal", new ShaderProgram(transformVertex, normalFragment));
+	resources.addShaderProgram("red", new ShaderProgram(transformVertex, redFragment));
+	resources.addShaderProgram("green", new ShaderProgram(transformVertex, greenFragment));
+	resources.addShaderProgram("yellow", new ShaderProgram(transformVertex, yellowFragment));
 }
 
 void Application::createModels()
 {
-	ShaderProgram* basic = shaderPrograms[0];
-	ShaderProgram* normal = shaderPrograms[1];
-	ShaderProgram* red = shaderPrograms[2];
-	ShaderProgram* green = shaderPrograms[3];
-	ShaderProgram* yellow = shaderPrograms[4];
+	resources.addModel("triangle", new Model(triangle, sizeof(triangle)));
+	resources.addModel("tree", new Model(tree, sizeof(tree)));
+	resources.addModel("bushes", new Model(bushes, sizeof(bushes)));
+	resources.addModel("login", new Model(login, sizeof(login)));
+	resources.addModel("moon", new Model(moon, sizeof(moon), 9));
+	resources.addModel("sun", new Model(sun, sizeof(sun), 9));
+	resources.addModel("earth", new Model(earth, sizeof(earth), 9));
 
-	Model* triangleModel = new Model(triangle, sizeof(triangle));
-	Model* squareModel = new Model(square, sizeof(square));
-	Model* sphereModel = new Model(sphere, sizeof(sphere));
-	Model* treeModel = new Model(tree, sizeof(tree));
-	Model* giftModel = new Model(gift, sizeof(gift));
-	Model* suziFlatModel = new Model(suziFlat, sizeof(suziFlat));
-	Model* suziSmoothModel = new Model(suziSmooth, sizeof(suziSmooth));
-	Model* bushesModel = new Model(bushes, sizeof(bushes));
-	Model* plainModel = new Model(plain, sizeof(plain));
-	Model* loginModel = new Model(login, sizeof(login));
+	scenes.push_back(new TriangleScene(resources));
+	scenes.push_back(new ForestScene(resources));
+	scenes.push_back(new SolarSystemScene(resources));
 
-	//Scene 1
-	Scene* triangleScene = new Scene();
-	triangleScene->addObject(new DrawableObject(triangleModel, basic, Transformation(glm::vec3(0.0f), 1.0f, glm::vec3(0.0f))));
-	scenes.push_back(triangleScene);
-
-	//Scene 2
-	Scene* sphereScene = new Scene();
-	sphereScene->addObject(new DrawableObject(sphereModel, normal, Transformation(glm::vec3(0.0f), 0.5f, glm::vec3(0.0f))));
-	scenes.push_back(sphereScene);
-
-	//Scene 3
-	Scene* forestScene = new Scene();
-	for (int i = 0; i < 6; i++)
-	{
-		float x = -0.75f + i * 0.3f;
-		float y = -0.1f;
-		float z = 0.0f; 
-
-		Transformation treeTransformation(glm::vec3(x, y, z), 0.06f, glm::vec3(0.0f));
-		forestScene->addObject(new DrawableObject(treeModel, green, treeTransformation));
-	}
-
-	for (int i = 0; i < 6; i++)
-	{
-		float x = -0.6f + i * 0.3f;
-		float y = -0.5f;
-		float z = -0.5f; 
-		Transformation treeTransformation(glm::vec3(x, y, z), 0.06f, glm::vec3(0.0f));
-		forestScene->addObject(new DrawableObject(treeModel, green, treeTransformation));
-	}
-
-	for (int i = 0; i < 12; i++)
-	{
-		float x = -0.9f + i * 0.165f;
-		float y = -0.7f;
-		float z = -0.7f;
-		Transformation bushTransformation(glm::vec3(x, y, z), 0.5f, glm::vec3(0.0f));
-		forestScene->addObject(new DrawableObject(bushesModel, green, bushTransformation));
-	}
-	forestScene->addObject(new DrawableObject(sphereModel, yellow, Transformation(glm::vec3(0.7f, 0.7f, 0.5f), 0.15f, glm::vec3(0.0f))));
-	scenes.push_back(forestScene);
-
-	//add login to all scenes
 	for (Scene* scene : scenes)
-		scene->addObject(new DrawableObject(loginModel, normal, Transformation(glm::vec3(0.82f, -0.92f, -0.9f), 0.15f, glm::vec3(0.0f))));
+		scene->addObject(new DrawableObject(resources.getModel("login"), resources.getShaderProgram("normal"),
+			createTransformation(glm::vec3(0.82f, -0.92f, -0.9f), 0.15f, glm::vec3(0.0f))));
 
-	//Scene 4
-	Scene* loginScene = new Scene();
-	loginScene->addObject(new DrawableObject(loginModel, normal, Transformation(glm::vec3(0.0f), 0.9f, glm::vec3(0.0f))));
-	scenes.push_back(loginScene);
+	scenes.push_back(new LoginScene(resources));
 }
 
 void Application::run()
 {
+	double lastTime = glfwGetTime();
+
 	while (!glfwWindowShouldClose(window))
 	{
+		double currentTime = glfwGetTime();
+		float deltaTime = (float)(currentTime - lastTime);
+		lastTime = currentTime;
+
+		scenes[activeScene]->update(deltaTime);
+
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 		scenes[activeScene]->draw();

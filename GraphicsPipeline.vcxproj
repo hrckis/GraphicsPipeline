@@ -77,10 +77,12 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\lib-vc2026</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -95,10 +97,12 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\lib-vc2026</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -111,12 +115,12 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm;$(ProjectDir)Libraries\glad\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\lib-vc2026;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\lib-vc2026</AdditionalLibraryDirectories>
       <AdditionalDependencies>opengl32.lib;glu32.lib;glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
@@ -132,12 +136,12 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm;$(ProjectDir)Libraries\glad\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\lib-vc2026;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\lib-vc2026</AdditionalLibraryDirectories>
       <AdditionalDependencies>opengl32.lib;glu32.lib;glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
@@ -146,14 +150,23 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Application.cpp" />
-    <ClCompile Include="DrawableObject.cpp" />
     <ClCompile Include="glad.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Model.cpp" />
-    <ClCompile Include="Scene.cpp" />
-    <ClCompile Include="Shader.cpp" />
-    <ClCompile Include="ShaderProgram.cpp" />
-    <ClCompile Include="Transformation.cpp" />
+    <ClCompile Include="Rendering\DrawableObject.cpp" />
+    <ClCompile Include="Rendering\Model.cpp" />
+    <ClCompile Include="Rendering\Shader.cpp" />
+    <ClCompile Include="Rendering\ShaderProgram.cpp" />
+    <ClCompile Include="Scenes\ForestScene.cpp" />
+    <ClCompile Include="Scenes\LoginScene.cpp" />
+    <ClCompile Include="Scenes\Scene.cpp" />
+    <ClCompile Include="Scenes\SolarSystemScene.cpp" />
+    <ClCompile Include="Scenes\TriangleScene.cpp" />
+    <ClCompile Include="Transformations\DynamicRotation.cpp" />
+    <ClCompile Include="Transformations\Rotation.cpp" />
+    <ClCompile Include="Transformations\Scale.cpp" />
+    <ClCompile Include="Transformations\TransformationComposite.cpp" />
+    <ClCompile Include="Transformations\TransformationFactory.cpp" />
+    <ClCompile Include="Transformations\Translation.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\basic.frag" />
@@ -165,21 +178,36 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Application.h" />
-    <ClInclude Include="DrawableObject.h" />
-    <ClInclude Include="Model.h" />
     <ClInclude Include="Models\bushes.h" />
+    <ClInclude Include="Models\earth.h" />
     <ClInclude Include="Models\gift.h" />
+    <ClInclude Include="Models\login.h" />
+    <ClInclude Include="Models\moon.h" />
     <ClInclude Include="Models\plain.h" />
     <ClInclude Include="Models\sphere.h" />
+    <ClInclude Include="Models\sun.h" />
     <ClInclude Include="Models\suzi_flat.h" />
     <ClInclude Include="Models\suzi_smooth.h" />
     <ClInclude Include="Models\tree.h" />
     <ClInclude Include="Models\triangle.h" />
-    <ClInclude Include="Scene.h" />
-    <ClInclude Include="Shader.h" />
-    <ClInclude Include="ShaderProgram.h" />
+    <ClInclude Include="Rendering\DrawableObject.h" />
+    <ClInclude Include="Rendering\Model.h" />
+    <ClInclude Include="Rendering\Shader.h" />
+    <ClInclude Include="Rendering\ShaderProgram.h" />
+    <ClInclude Include="ResourceManager.h" />
+    <ClInclude Include="Scenes\ForestScene.h" />
+    <ClInclude Include="Scenes\LoginScene.h" />
+    <ClInclude Include="Scenes\Scene.h" />
+    <ClInclude Include="Scenes\SolarSystemScene.h" />
+    <ClInclude Include="Scenes\TriangleScene.h" />
     <ClInclude Include="square.h" />
-    <ClInclude Include="Transformation.h" />
+    <ClInclude Include="Transformations\DynamicRotation.h" />
+    <ClInclude Include="Transformations\Rotation.h" />
+    <ClInclude Include="Transformations\Scale.h" />
+    <ClInclude Include="Transformations\Transformation.h" />
+    <ClInclude Include="Transformations\TransformationComposite.h" />
+    <ClInclude Include="Transformations\TransformationFactory.h" />
+    <ClInclude Include="Transformations\Translation.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

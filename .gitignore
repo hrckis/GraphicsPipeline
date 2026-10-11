@@ -1,8 +1,6 @@
+.vs/
 x64/
 Debug/
 Release/
-.vs/
 *.user
-Libraries/**/doc/
-Libraries/**/docs/
-Libraries/**/test/
+*.VC.db

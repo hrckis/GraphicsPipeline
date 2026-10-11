@@ -1,14 +1,25 @@
-#pragma once
+/**
+* @file Application.h
+*
+* @brief Declaration of the Application class.
+*
+* @author Adam Hrcek
+*
+* @login HRC0018
+*
+* @year 2026
+*/
 
+#pragma once
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
-
 #include <vector>
 
-#include "ShaderProgram.h"
-#include "Model.h"
-#include "Transformation.h"
-#include "Scene.h"
+#include "Rendering/ShaderProgram.h"
+#include "Rendering/Model.h"
+#include "Transformations/Transformation.h"
+#include "Scenes/Scene.h"
+#include "ResourceManager.h"
 
 class Application
 {
@@ -19,11 +30,9 @@ public:
 	void run();
 
 private:
-	//Pointer to the GLFW window
 	GLFWwindow* window;
 
-	std::vector<ShaderProgram*> shaderPrograms;
-	std::vector<Model*> models;
+	ResourceManager resources;
 	std::vector<Scene*> scenes;
 
 	int activeScene = 0;
