@@ -156,6 +156,7 @@
     <ClCompile Include="Rendering\Model.cpp" />
     <ClCompile Include="Rendering\Shader.cpp" />
     <ClCompile Include="Rendering\ShaderProgram.cpp" />
+    <ClCompile Include="Scenes\ClockScene.cpp" />
     <ClCompile Include="Scenes\ForestScene.cpp" />
     <ClCompile Include="Scenes\LoginScene.cpp" />
     <ClCompile Include="Scenes\Scene.cpp" />
@@ -179,6 +180,7 @@
   <ItemGroup>
     <ClInclude Include="Application.h" />
     <ClInclude Include="Models\bushes.h" />
+    <ClInclude Include="Models\clock.h" />
     <ClInclude Include="Models\earth.h" />
     <ClInclude Include="Models\gift.h" />
     <ClInclude Include="Models\login.h" />
@@ -195,6 +197,7 @@
     <ClInclude Include="Rendering\Shader.h" />
     <ClInclude Include="Rendering\ShaderProgram.h" />
     <ClInclude Include="ResourceManager.h" />
+    <ClInclude Include="Scenes\ClockScene.h" />
     <ClInclude Include="Scenes\ForestScene.h" />
     <ClInclude Include="Scenes\LoginScene.h" />
     <ClInclude Include="Scenes\Scene.h" />

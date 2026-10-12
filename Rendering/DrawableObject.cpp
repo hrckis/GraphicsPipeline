@@ -13,6 +13,8 @@
 #include "Rendering/DrawableObject.h"
 
 #include <glad/gl.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
 #include "Model.h"
 #include "ShaderProgram.h"
@@ -32,6 +34,8 @@ void DrawableObject::draw() const
 {
 	shaderProgram->setShaderProgram();
 	shaderProgram->setUniform("modelMatrix", transformation.getMatrix());
+	//shaderProgram->setUniform("viewMatrix", glm::lookAt(glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.f, 0.f, 0.f), glm::vec3(0.f, 1.f, 0.f)));
+	//shaderProgram->setUniform("projectMatrix", glm::perspective(glm::radians(60.0f), 4.0f / 3.0f, 0.1f, 100.0f));
 	model->draw();
 	glUseProgram(0);
 }

@@ -18,7 +18,7 @@
 class Model
 {
 public:
-	Model(const void* points, std::size_t size, int floatsPerVertex = 6);
+	Model(const void* points, std::size_t size);
 
 	void draw() const;
 

@@ -16,6 +16,7 @@
 
 #include "Application.h"
 #include "Models/tree.h"
+#include "Models/clock.h"
 #include "Models/bushes.h"
 #include "Models/login.h"
 #include "Models/triangle.h"
@@ -31,6 +32,7 @@
 #include "Scenes/ForestScene.h"
 #include "Scenes/LoginScene.h"
 #include "Scenes/SolarSystemScene.h"
+#include "Scenes/ClockScene.h"
 #include "Rendering/Shader.h"
 #include "Rendering/DrawableObject.h"
 
@@ -174,10 +176,12 @@ void Application::createModels()
 	resources.addModel("moon", new Model(moon, sizeof(moon), 9));
 	resources.addModel("sun", new Model(sun, sizeof(sun), 9));
 	resources.addModel("earth", new Model(earth, sizeof(earth), 9));
+	resources.addModel("clock", new Model(clockModel, sizeof(clockModel), 9));
 
 	scenes.push_back(new TriangleScene(resources));
 	scenes.push_back(new ForestScene(resources));
 	scenes.push_back(new SolarSystemScene(resources));
+	scenes.push_back(new ClockScene(resources));
 
 	for (Scene* scene : scenes)
 		scene->addObject(new DrawableObject(resources.getModel("login"), resources.getShaderProgram("normal"),

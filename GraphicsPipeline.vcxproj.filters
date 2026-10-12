@@ -84,6 +84,9 @@
     <ClCompile Include="Transformations\TransformationFactory.cpp">
       <Filter>Transformations</Filter>
     </ClCompile>
+    <ClCompile Include="Scenes\ClockScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\basic.frag">
@@ -198,6 +201,12 @@
     </ClInclude>
     <ClInclude Include="Scenes\SolarSystemScene.h">
       <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\ClockScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\clock.h">
+      <Filter>Models</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

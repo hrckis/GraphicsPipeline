@@ -12,9 +12,9 @@
 
 #include "Model.h"
 
-Model::Model(const void* points, std::size_t size, int floatsPerVertex)
+Model::Model(const void* points, std::size_t size)
 {
-	GLsizei stride = floatsPerVertex * sizeof(float);
+	GLsizei stride =  * sizeof(float);
 	count = (GLsizei)(size / stride);
 
 	VBO = 0;
@@ -32,11 +32,8 @@ Model::Model(const void* points, std::size_t size, int floatsPerVertex)
 	glEnableVertexAttribArray(1);
 	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, (GLvoid*)(3 * sizeof(float)));
 
-	if (floatsPerVertex == 9)
-	{
-		glEnableVertexAttribArray(2);
-		glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, stride, (GLvoid*)(6 * sizeof(float)));
-	}
+	glEnableVertexAttribArray(2);
+	glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, stride, (GLvoid*)(6 * sizeof(float)));
 
 }
 
