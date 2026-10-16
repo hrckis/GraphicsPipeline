@@ -1,9 +1,17 @@
+/**
+ * @file TriangleScene.h
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
+
 #pragma once
 
 #include "Scenes/Scene.h"
-#include "ResourceManager.h"
+
+class Model;
+class ShaderProgram;
 
 class TriangleScene : public Scene {
 public:
-    TriangleScene(const ResourceManager& resources);
+    TriangleScene(const Model* triangleModel, ShaderProgram* basic);
 };

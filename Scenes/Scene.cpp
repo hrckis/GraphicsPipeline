@@ -1,31 +1,52 @@
+/**
+ * @file Scene.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
+
 #include "Scene.h"
-#include "Rendering/DrawableObject.h"
+#include "DrawableObject.h"
+#include "ShaderProgram.h"
+
+Scene::~Scene()
+{
+	for (DrawableObject* object : objects)
+		delete object;
+}
 
 void Scene::addObject(DrawableObject* object)
 {
 	objects.push_back(object);
 }
 
+void Scene::addShaderProgram(ShaderProgram* shaderProgram)
+{
+	shaderPrograms.push_back(shaderProgram);
+}
+
+void Scene::activate()
+{
+	for (ShaderProgram* shaderProgram : shaderPrograms)
+		camera.attach(shaderProgram);
+
+	camera.notifyObservers();
+}
+
+void Scene::deactivate()
+{
+	for (ShaderProgram* shaderProgram : shaderPrograms)
+		camera.detach(shaderProgram);
+}
+
 void Scene::draw() const
 {
 	for (DrawableObject* object : objects)
-	{ 
+	{
 		object->draw();
 	}
 }
 
-int Scene::getObjectCount() const
+Camera& Scene::getCamera()
 {
-	return (int)objects.size();
-}
-
-DrawableObject* Scene::getObject(int index) const
-{
-	return objects[index];
-}
-
-void Scene::update(float deltaTime)
-{
-	for (DrawableObject* object : objects)
-		object->update(deltaTime);
+	return camera;
 }

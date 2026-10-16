@@ -1,15 +1,22 @@
+/**
+ * @file TriangleScene.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
+
 #include "Scenes/TriangleScene.h"
-#include "Rendering/DrawableObject.h"
+#include "DrawableObject.h"
 #include "Transformations/Translation.h"
 #include "Transformations/Rotation.h"
 #include "Transformations/Scale.h"
 #include "Transformations/TransformationComposite.h"
 #include <glm/trigonometric.hpp>
 
-TriangleScene::TriangleScene(const ResourceManager& resources)
+TriangleScene::TriangleScene(const Model* triangleModel, ShaderProgram* basic)
 {
-    const Model* triangleModel = resources.getModel("triangle");
-    const ShaderProgram* basic = resources.getShaderProgram("basic");
+    addShaderProgram(basic);
+    getCamera().setPosition(glm::vec3(0.0f, 0.0f, 1.75f));
+
     addObject(new DrawableObject(triangleModel, basic, new Scale(0.4f)));
 
     // T * R * S

@@ -1,24 +1,20 @@
 /**
-* @file DynamicRotation.h
-*
-* @brief Declaration of the DynamicRotation class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file DynamicRotation.h
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #pragma once
-#include "Transformations/Rotation.h"
+#include "Transformation.h"
+#include <glm/vec3.hpp>
 
-class DynamicRotation : public Rotation
+class DynamicRotation : public Transformation
 {
 public:
 	DynamicRotation(float angularSpeed, const glm::vec3& axis);
-	void update(float deltaTime) override;
+	glm::mat4 getMatrix() const override;
 
 private:
 	float angularSpeed;
+	glm::vec3 axis;
 };

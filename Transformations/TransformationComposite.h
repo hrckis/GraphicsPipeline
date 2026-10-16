@@ -1,14 +1,8 @@
 /**
-* @file TransformationComposite.h
-*
-* @brief Declaration of the TransformationComposite class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file TransformationComposite.h
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #pragma once
 #include "Transformation.h"
@@ -26,7 +20,6 @@ public:
 	void addTransformation(Transformation* transformation);
 	glm::mat4 getMatrix() const override;
 
-	void update(float deltaTime) override;
 private:
 	std::vector<Transformation*> children;
 };

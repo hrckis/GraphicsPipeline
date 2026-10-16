@@ -1,14 +1,8 @@
 /**
-* @file TransformationComposite.cpp
-*
-* @brief Definition of the TransformationComposite class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file TransformationComposite.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #include "TransformationComposite.h"
 
@@ -29,10 +23,4 @@ glm::mat4 TransformationComposite::getMatrix() const
 	for (Transformation* child : children)
 		M = M * child->getMatrix();
 	return M;
-}
-
-void TransformationComposite::update(float deltaTime)
-{
-	for (Transformation* child : children)
-		child->update(deltaTime);
 }

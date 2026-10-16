@@ -1,14 +1,8 @@
 /**
-* @file Shader.cpp
-*
-* @brief Definition of the Shader class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file Shader.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #include "Shader.h"
 #include <cstdlib>
@@ -17,23 +11,27 @@
 #include <iterator>
 #include <string>
 
+static std::string readFile(const char* path)
+{
+	std::ifstream file(path);
+	if (!file.is_open())
+	{
+		std::cout << "Unable to open file " << path << std::endl;
+		exit(EXIT_FAILURE);
+	}
+	return std::string((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+}
+
 Shader::Shader(GLenum shaderType, const char* shaderFile)
 {
+	std::string code = readFile(shaderFile);
+
 	id = glCreateShader(shaderType);
 	if (id == 0)
 	{
 		std::cout << "Unable to create shader" << std::endl;
 		exit(EXIT_FAILURE);
 	}
-
-	std::ifstream file(shaderFile);
-	if (!file.is_open())
-	{
-		std::cout << "Unable to open file " << shaderFile << std::endl;
-		glDeleteShader(id);
-		exit(EXIT_FAILURE);
-	}
-	std::string code((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
 
 	const char* source = code.c_str();
 	glShaderSource(id, 1, &source, nullptr);

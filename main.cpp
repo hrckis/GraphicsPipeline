@@ -1,14 +1,8 @@
 /**
-* @file main.cpp
-*
-* @brief Main function of the application.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file main.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #include "Application.h"
 

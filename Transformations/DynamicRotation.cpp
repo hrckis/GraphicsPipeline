@@ -1,23 +1,21 @@
 /**
-* @file DynamicRotation.cpp
-*
-* @brief Definition of the DynamicRotation class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file DynamicRotation.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #include "DynamicRotation.h"
+#include <glad/gl.h>
+#include <GLFW/glfw3.h>
+#include <glm/ext/matrix_transform.hpp>
 
 DynamicRotation::DynamicRotation(float angularSpeed, const glm::vec3& axis)
-	: Rotation(0.0f, axis), angularSpeed(angularSpeed)
+	: angularSpeed(angularSpeed), axis(axis)
 {
 }
 
-void DynamicRotation::update(float deltaTime)
+glm::mat4 DynamicRotation::getMatrix() const
 {
-	angle += angularSpeed * deltaTime;
+	float angle = angularSpeed * (float)glfwGetTime();
+	return glm::rotate(glm::mat4(1.0f), angle, axis);
 }

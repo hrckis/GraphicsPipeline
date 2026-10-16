@@ -1,14 +1,8 @@
 /**
-* @file Rotation.h
-*
-* @brief Declaration of the Rotation class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file Rotation.h
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #pragma once
 
@@ -21,7 +15,7 @@ public:
 	Rotation(float angle, const glm::vec3& axis);
 	glm::mat4 getMatrix() const override;
 
-protected:
+private:
 	float angle;
 	glm::vec3 axis;
 };

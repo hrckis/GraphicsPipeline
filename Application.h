@@ -1,25 +1,18 @@
 /**
-* @file Application.h
-*
-* @brief Declaration of the Application class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file Application.h
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #pragma once
+#include <vector>
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
-#include <vector>
 
-#include "Rendering/ShaderProgram.h"
-#include "Rendering/Model.h"
-#include "Transformations/Transformation.h"
-#include "Scenes/Scene.h"
-#include "ResourceManager.h"
+#include "Controller.h"
+
+class ShaderProgram;
+class Scene;
 
 class Application
 {
@@ -30,14 +23,20 @@ public:
 	void run();
 
 private:
-	GLFWwindow* window;
+	GLFWwindow* window = nullptr;
 
-	ResourceManager resources;
+	ShaderProgram* basicShader = nullptr;
+	ShaderProgram* normalShader = nullptr;
+	ShaderProgram* groundShader = nullptr;
+	ShaderProgram* treeShader = nullptr;
+	ShaderProgram* bushShader = nullptr;
+	ShaderProgram* clockShader = nullptr;
+
 	std::vector<Scene*> scenes;
-
-	int activeScene = 0;
-	int selectedObject = 0;
+	Controller* controller = nullptr;
 
 	static void error_callback(int error, const char* description);
 	static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
+	static void cursor_position_callback(GLFWwindow* window, double x, double y);
+	static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 };

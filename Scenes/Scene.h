@@ -1,21 +1,38 @@
+/**
+ * @file Scene.h
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
+
 #pragma once
 
 #include <vector>
 
+#include "Camera.h"
+
 class DrawableObject;
+class ShaderProgram;
 
 class Scene {
 public:
-	virtual ~Scene() = default;
+	Scene() = default;
+	virtual ~Scene();
+
+	Scene(const Scene&) = delete;
+	Scene& operator=(const Scene&) = delete;
 
 	void addObject(DrawableObject* object);
+	void addShaderProgram(ShaderProgram* shaderProgram);
+
+	void activate();
+	void deactivate();
+
 	void draw() const;
 
-	int getObjectCount() const;
-	DrawableObject* getObject(int index) const;
-
-	void update(float deltaTime);
+	Camera& getCamera();
 
 private:
 	std::vector<DrawableObject*> objects;
+	std::vector<ShaderProgram*> shaderPrograms;
+	Camera camera;
 };

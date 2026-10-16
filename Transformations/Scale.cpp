@@ -1,14 +1,8 @@
 /**
-* @file Scale.cpp
-*
-* @brief Definition of the Scale class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file Scale.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #include "Scale.h"
 #include <glm/ext/matrix_transform.hpp>

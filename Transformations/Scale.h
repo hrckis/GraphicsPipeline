@@ -1,14 +1,8 @@
 /**
-* @file Scale.h
-*
-* @brief Declaration of the Scale class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file Scale.h
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #pragma once
 #include "Transformation.h"

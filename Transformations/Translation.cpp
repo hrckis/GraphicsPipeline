@@ -1,14 +1,8 @@
 /**
-* @file Translation.cpp
-*
-* @brief Definition of the Translation class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file Translation.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #include "Translation.h"
 #include <glm/ext/matrix_transform.hpp>

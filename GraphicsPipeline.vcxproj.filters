@@ -19,14 +19,14 @@
     <Filter Include="Models">
       <UniqueIdentifier>{fa5e4594-ff43-410f-b3a2-e3c3fedcc807}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Rendering">
-      <UniqueIdentifier>{c28b44a6-5830-4a46-b32c-fdafe0caee5b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Scenes">
       <UniqueIdentifier>{8ed2f9ed-f398-470e-a730-4b3d11989bda}</UniqueIdentifier>
     </Filter>
     <Filter Include="Transformations">
       <UniqueIdentifier>{bb98148c-5d76-49fe-9a06-48944de32b37}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Observer">
+      <UniqueIdentifier>{c7d24a91-5e3b-4f80-b6a2-1f9e8d3c5b46}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -39,17 +39,17 @@
     <ClCompile Include="glad.cpp">
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>
-    <ClCompile Include="Rendering\DrawableObject.cpp">
-      <Filter>Rendering</Filter>
+    <ClCompile Include="DrawableObject.cpp">
+      <Filter>Zdrojové soubory</Filter>
     </ClCompile>
-    <ClCompile Include="Rendering\Model.cpp">
-      <Filter>Rendering</Filter>
+    <ClCompile Include="Model.cpp">
+      <Filter>Zdrojové soubory</Filter>
     </ClCompile>
-    <ClCompile Include="Rendering\Shader.cpp">
-      <Filter>Rendering</Filter>
+    <ClCompile Include="Shader.cpp">
+      <Filter>Zdrojové soubory</Filter>
     </ClCompile>
-    <ClCompile Include="Rendering\ShaderProgram.cpp">
-      <Filter>Rendering</Filter>
+    <ClCompile Include="ShaderProgram.cpp">
+      <Filter>Zdrojové soubory</Filter>
     </ClCompile>
     <ClCompile Include="Scenes\Scene.cpp">
       <Filter>Scenes</Filter>
@@ -81,27 +81,42 @@
     <ClCompile Include="Scenes\SolarSystemScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Transformations\TransformationFactory.cpp">
-      <Filter>Transformations</Filter>
+    <ClCompile Include="Scenes\ClockScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Controller.cpp">
+      <Filter>Zdrojové soubory</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>Zdrojové soubory</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\basic.frag">
       <Filter>Shaders</Filter>
     </None>
+    <None Include="Shaders\clock.vert">
+      <Filter>Shaders</Filter>
+    </None>
     <None Include="Shaders\normal.frag">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\red.frag">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\green.frag">
       <Filter>Shaders</Filter>
     </None>
     <None Include="Shaders\transform.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\yellow.frag">
+    <None Include="Shaders\tree.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\bush.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\shaded.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\ground.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\hud.vert">
       <Filter>Shaders</Filter>
     </None>
   </ItemGroup>
@@ -130,7 +145,7 @@
     <ClInclude Include="Application.h">
       <Filter>Hlavičkové soubory</Filter>
     </ClInclude>
-    <ClInclude Include="square.h">
+    <ClInclude Include="Models\square.h">
       <Filter>Models</Filter>
     </ClInclude>
     <ClInclude Include="Models\triangle.h">
@@ -139,17 +154,17 @@
     <ClInclude Include="Models\login.h">
       <Filter>Models</Filter>
     </ClInclude>
-    <ClInclude Include="Rendering\DrawableObject.h">
-      <Filter>Rendering</Filter>
+    <ClInclude Include="DrawableObject.h">
+      <Filter>Hlavičkové soubory</Filter>
     </ClInclude>
-    <ClInclude Include="Rendering\Model.h">
-      <Filter>Rendering</Filter>
+    <ClInclude Include="Model.h">
+      <Filter>Hlavičkové soubory</Filter>
     </ClInclude>
-    <ClInclude Include="Rendering\Shader.h">
-      <Filter>Rendering</Filter>
+    <ClInclude Include="Shader.h">
+      <Filter>Hlavičkové soubory</Filter>
     </ClInclude>
-    <ClInclude Include="Rendering\ShaderProgram.h">
-      <Filter>Rendering</Filter>
+    <ClInclude Include="ShaderProgram.h">
+      <Filter>Hlavičkové soubory</Filter>
     </ClInclude>
     <ClInclude Include="Scenes\Scene.h">
       <Filter>Scenes</Filter>
@@ -172,14 +187,8 @@
     <ClInclude Include="Transformations\Translation.h">
       <Filter>Transformations</Filter>
     </ClInclude>
-    <ClInclude Include="ResourceManager.h">
-      <Filter>Hlavičkové soubory</Filter>
-    </ClInclude>
     <ClInclude Include="Scenes\TriangleScene.h">
       <Filter>Scenes</Filter>
-    </ClInclude>
-    <ClInclude Include="Transformations\TransformationFactory.h">
-      <Filter>Transformations</Filter>
     </ClInclude>
     <ClInclude Include="Scenes\ForestScene.h">
       <Filter>Scenes</Filter>
@@ -198,6 +207,24 @@
     </ClInclude>
     <ClInclude Include="Scenes\SolarSystemScene.h">
       <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\ClockScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\clock.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Controller.h">
+      <Filter>Hlavičkové soubory</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>Hlavičkové soubory</Filter>
+    </ClInclude>
+    <ClInclude Include="Observer\Observer.h">
+      <Filter>Observer</Filter>
+    </ClInclude>
+    <ClInclude Include="Observer\Subject.h">
+      <Filter>Observer</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

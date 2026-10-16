@@ -1,17 +1,12 @@
 /**
-* @file ShaderProgram.cpp
-*
-* @brief Definition of the ShaderProgram class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file ShaderProgram.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #include "ShaderProgram.h"
 #include "Shader.h"
+#include "Camera.h"
 #include <cstdlib>
 #include <iostream>
 #include <glm/gtc/type_ptr.hpp>
@@ -47,6 +42,11 @@ bool ShaderProgram::setShaderProgram() const
 	if (id == 0) return false;
 	glUseProgram(id);
 	return true;
+}
+
+void ShaderProgram::resetShaderProgram() const
+{
+	glUseProgram(0);
 }
 
 GLint ShaderProgram::getUniformLocation(const char* name) const
@@ -85,4 +85,12 @@ void ShaderProgram::setUniform(const char* name, const glm::mat4& value) const
 	{
 		glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value));
 	}
+}
+
+void ShaderProgram::update(const Camera& camera)
+{
+	setShaderProgram();
+	setUniform("viewMatrix", camera.getViewMatrix());
+	setUniform("projectionMatrix", camera.getProjectionMatrix());
+	resetShaderProgram();
 }

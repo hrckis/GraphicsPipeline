@@ -150,14 +150,17 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Application.cpp" />
+    <ClCompile Include="Camera.cpp" />
     <ClCompile Include="glad.cpp" />
+    <ClCompile Include="Controller.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Rendering\DrawableObject.cpp" />
-    <ClCompile Include="Rendering\Model.cpp" />
-    <ClCompile Include="Rendering\Shader.cpp" />
-    <ClCompile Include="Rendering\ShaderProgram.cpp" />
+    <ClCompile Include="DrawableObject.cpp" />
+    <ClCompile Include="Model.cpp" />
+    <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="ShaderProgram.cpp" />
     <ClCompile Include="Scenes\ForestScene.cpp" />
     <ClCompile Include="Scenes\LoginScene.cpp" />
+    <ClCompile Include="Scenes\ClockScene.cpp" />
     <ClCompile Include="Scenes\Scene.cpp" />
     <ClCompile Include="Scenes\SolarSystemScene.cpp" />
     <ClCompile Include="Scenes\TriangleScene.cpp" />
@@ -165,20 +168,27 @@
     <ClCompile Include="Transformations\Rotation.cpp" />
     <ClCompile Include="Transformations\Scale.cpp" />
     <ClCompile Include="Transformations\TransformationComposite.cpp" />
-    <ClCompile Include="Transformations\TransformationFactory.cpp" />
     <ClCompile Include="Transformations\Translation.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\basic.frag" />
-    <None Include="Shaders\green.frag" />
+    <None Include="Shaders\bush.vert" />
+    <None Include="Shaders\clock.vert" />
+    <None Include="Shaders\ground.frag" />
+    <None Include="Shaders\hud.vert" />
     <None Include="Shaders\normal.frag" />
-    <None Include="Shaders\red.frag" />
+    <None Include="Shaders\shaded.frag" />
     <None Include="Shaders\transform.vert" />
-    <None Include="Shaders\yellow.frag" />
+    <None Include="Shaders\tree.vert" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Application.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="Controller.h" />
+    <ClInclude Include="Observer\Observer.h" />
+    <ClInclude Include="Observer\Subject.h" />
     <ClInclude Include="Models\bushes.h" />
+    <ClInclude Include="Models\clock.h" />
     <ClInclude Include="Models\earth.h" />
     <ClInclude Include="Models\gift.h" />
     <ClInclude Include="Models\login.h" />
@@ -190,23 +200,22 @@
     <ClInclude Include="Models\suzi_smooth.h" />
     <ClInclude Include="Models\tree.h" />
     <ClInclude Include="Models\triangle.h" />
-    <ClInclude Include="Rendering\DrawableObject.h" />
-    <ClInclude Include="Rendering\Model.h" />
-    <ClInclude Include="Rendering\Shader.h" />
-    <ClInclude Include="Rendering\ShaderProgram.h" />
-    <ClInclude Include="ResourceManager.h" />
+    <ClInclude Include="DrawableObject.h" />
+    <ClInclude Include="Model.h" />
+    <ClInclude Include="Shader.h" />
+    <ClInclude Include="ShaderProgram.h" />
     <ClInclude Include="Scenes\ForestScene.h" />
     <ClInclude Include="Scenes\LoginScene.h" />
+    <ClInclude Include="Scenes\ClockScene.h" />
     <ClInclude Include="Scenes\Scene.h" />
     <ClInclude Include="Scenes\SolarSystemScene.h" />
     <ClInclude Include="Scenes\TriangleScene.h" />
-    <ClInclude Include="square.h" />
+    <ClInclude Include="Models\square.h" />
     <ClInclude Include="Transformations\DynamicRotation.h" />
     <ClInclude Include="Transformations\Rotation.h" />
     <ClInclude Include="Transformations\Scale.h" />
     <ClInclude Include="Transformations\Transformation.h" />
     <ClInclude Include="Transformations\TransformationComposite.h" />
-    <ClInclude Include="Transformations\TransformationFactory.h" />
     <ClInclude Include="Transformations\Translation.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

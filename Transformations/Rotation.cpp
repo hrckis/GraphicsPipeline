@@ -1,14 +1,8 @@
 /**
-* @file Rotation.cpp
-*
-* @brief Definition of the Rotation class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file Rotation.cpp
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #include "Transformations/Rotation.h"
 #include <glm/ext/matrix_transform.hpp>

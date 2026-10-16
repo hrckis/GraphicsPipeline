@@ -1,14 +1,8 @@
 /**
-* @file Translation.h
-*
-* @brief Declaration of the Translation class.
-*
-* @author Adam Hrcek
-*
-* @login HRC0018
-*
-* @year 2026
-*/
+ * @file Translation.h
+ * @author Adam Hrcek
+ * @login HRC0018
+ */
 
 #pragma once
 #include "Transformation.h"
