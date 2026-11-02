@@ -27,15 +27,22 @@ void Scene::addShaderProgram(ShaderProgram* shaderProgram)
 void Scene::activate()
 {
 	for (ShaderProgram* shaderProgram : shaderPrograms)
+	{
 		camera.attach(shaderProgram);
+		light.attach(shaderProgram);
+	}
 
 	camera.notifyObservers();
+	light.notifyObservers();
 }
 
 void Scene::deactivate()
 {
 	for (ShaderProgram* shaderProgram : shaderPrograms)
+	{
 		camera.detach(shaderProgram);
+		light.detach(shaderProgram);
+	}
 }
 
 void Scene::draw() const
@@ -49,4 +56,9 @@ void Scene::draw() const
 Camera& Scene::getCamera()
 {
 	return camera;
+}
+
+Light& Scene::getLight()
+{
+	return light;
 }

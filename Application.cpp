@@ -9,6 +9,7 @@
 #include <ctime>
 #include <glm/gtc/constants.hpp>
 #include <glm/ext/matrix_transform.hpp>
+#include <stb_image.h>
 
 #include "Application.h"
 #include "Models/tree.h"
@@ -20,18 +21,21 @@
 #include "Models/earth.h"
 #include "Models/plain.h"
 #include "Models/clock.h"
-#include "Transformations/TransformationComposite.h"
-#include "Transformations/Translation.h"
-#include "Transformations/Scale.h"
+#include "Models/sphere.h"
+#include "Models/spaceStation.h"
+#include "Models/spaceProbe.h"
+#include "Models/spaceAstronaut.h"
 #include "Scenes/TriangleScene.h"
 #include "Scenes/ForestScene.h"
 #include "Scenes/LoginScene.h"
 #include "Scenes/SolarSystemScene.h"
-#include "Scenes/ClockScene.h"
+#include "Scenes/BallsScene.h"
+#include "Scenes/NormalsScene.h"
+#include "Scenes/BacklightScene.h"
+#include "Scenes/TextureScene.h"
 #include "Shader.h"
 #include "ShaderProgram.h"
 #include "Model.h"
-#include "DrawableObject.h"
 
 void Application::error_callback(int error, const char* description)
 {
@@ -100,52 +104,92 @@ void Application::initialization()
 void Application::createShaders()
 {
 	Shader transformVertex(GL_VERTEX_SHADER, "Shaders/transform.vert");
-	Shader hudVertex(GL_VERTEX_SHADER, "Shaders/hud.vert");
 	Shader treeVertex(GL_VERTEX_SHADER, "Shaders/tree.vert");
 	Shader bushVertex(GL_VERTEX_SHADER, "Shaders/bush.vert");
+	Shader groundVertex(GL_VERTEX_SHADER, "Shaders/ground.vert");
 	Shader clockVertex(GL_VERTEX_SHADER, "Shaders/clock.vert");
+	Shader lightVertex(GL_VERTEX_SHADER, "Shaders/light.vert");
+	Shader lightColorVertex(GL_VERTEX_SHADER, "Shaders/lightColor.vert");
+	Shader normalModelVertex(GL_VERTEX_SHADER, "Shaders/normalModel.vert");
+	Shader normalNoneVertex(GL_VERTEX_SHADER, "Shaders/normalNone.vert");
 	Shader basicFragment(GL_FRAGMENT_SHADER, "Shaders/basic.frag");
 	Shader normalFragment(GL_FRAGMENT_SHADER, "Shaders/normal.frag");
-	Shader groundFragment(GL_FRAGMENT_SHADER, "Shaders/ground.frag");
-	Shader shadedFragment(GL_FRAGMENT_SHADER, "Shaders/shaded.frag");
+	Shader constantFragment(GL_FRAGMENT_SHADER, "Shaders/constant.frag");
+	Shader lambertFragment(GL_FRAGMENT_SHADER, "Shaders/lambert.frag");
+	Shader phongFragment(GL_FRAGMENT_SHADER, "Shaders/phong.frag");
+	Shader blinnFragment(GL_FRAGMENT_SHADER, "Shaders/blinn.frag");
+	Shader lightSourceFragment(GL_FRAGMENT_SHADER, "Shaders/lightSource.frag");
+	Shader phongNoCheckFragment(GL_FRAGMENT_SHADER, "Shaders/phongNoCheck.frag");
+	Shader textureVertex(GL_VERTEX_SHADER, "Shaders/texture.vert");
+	Shader textureFragment(GL_FRAGMENT_SHADER, "Shaders/texture.frag");
 
-	basicShader = new ShaderProgram(transformVertex, basicFragment);
-	normalShader = new ShaderProgram(hudVertex, normalFragment);
-	groundShader = new ShaderProgram(transformVertex, groundFragment);
-	treeShader = new ShaderProgram(treeVertex, shadedFragment);
-	bushShader = new ShaderProgram(bushVertex, shadedFragment);
-	clockShader = new ShaderProgram(clockVertex, basicFragment);
+	shaders.basic = new ShaderProgram(transformVertex, basicFragment);
+	shaders.login = new ShaderProgram(transformVertex, normalFragment);
+	shaders.lightSource = new ShaderProgram(transformVertex, lightSourceFragment);
+	shaders.ground = new ShaderProgram(groundVertex, phongFragment);
+	shaders.tree = new ShaderProgram(treeVertex, phongFragment);
+	shaders.bush = new ShaderProgram(bushVertex, phongFragment);
+	shaders.clock = new ShaderProgram(clockVertex, phongFragment);
+
+	shaders.constant = new ShaderProgram(lightVertex, constantFragment);
+	shaders.lambert = new ShaderProgram(lightVertex, lambertFragment);
+	shaders.phong = new ShaderProgram(lightVertex, phongFragment);
+	shaders.blinn = new ShaderProgram(lightVertex, blinnFragment);
+
+	shaders.sun = new ShaderProgram(lightColorVertex, constantFragment);
+	shaders.planetPhong = new ShaderProgram(lightColorVertex, phongFragment);
+	shaders.planetBlinn = new ShaderProgram(lightColorVertex, blinnFragment);
+
+	shaders.normalModel = new ShaderProgram(normalModelVertex, phongFragment);
+	shaders.normalNone = new ShaderProgram(normalNoneVertex, phongFragment);
+
+	shaders.phongNoCheck = new ShaderProgram(lightVertex, phongNoCheckFragment);
+
+	shaders.texture = new ShaderProgram(textureVertex, textureFragment);
 }
 
 void Application::createModels()
 {
-	Model* triangleModel = new Model(triangle, sizeof(triangle));
-	Model* treeModel = new Model(tree, sizeof(tree));
-	Model* bushesModel = new Model(bushes, sizeof(bushes));
-	Model* loginModel = new Model(login, sizeof(login));
-	Model* plainModel = new Model(plain, sizeof(plain));
-	Model* moonModel = new Model(moon, sizeof(moon), { 3, 3, 3 });
-	Model* sunModel = new Model(sun, sizeof(sun), { 3, 3, 3 });
-	Model* earthModel = new Model(earth, sizeof(earth), { 3, 3, 3 });
-	Model* clock = new Model(clockModel, sizeof(clockModel), { 3, 3, 3 });
+	int texWidth, texHeight, channels;
+	GLuint tex;
+	stbi_set_flip_vertically_on_load(true);
+	unsigned char* data = stbi_load("Textures/wood.jpg", &texWidth, &texHeight, &channels, 4);
 
-	Scene* scenesWithLogin[] = {
-		new TriangleScene(triangleModel, basicShader),
-		new ForestScene(treeModel, bushesModel, plainModel, clock, moonModel, treeShader, bushShader, groundShader, clockShader, basicShader),
-		new SolarSystemScene(sunModel, earthModel, moonModel, basicShader),
-		new ClockScene(clock, plainModel, clockShader, groundShader)
-	};
+	glActiveTexture(GL_TEXTURE0);
+	glGenTextures(1, &tex);
+	glBindTexture(GL_TEXTURE_2D, tex);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texWidth, texHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+	glGenerateMipmap(GL_TEXTURE_2D);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 
-	for (Scene* scene : scenesWithLogin)
-	{
-		TransformationComposite* loginTransformation = new TransformationComposite();
-		loginTransformation->addTransformation(new Translation(glm::vec3(0.82f, -0.92f, -0.9f)));
-		loginTransformation->addTransformation(new Scale(0.15f));
-		scene->addObject(new DrawableObject(loginModel, normalShader, loginTransformation));
-		scenes.push_back(scene);
-	}
+	stbi_image_free(data);
 
-	scenes.push_back(new LoginScene(loginModel, normalShader));
+	Models models;
+	models.triangle = new Model(triangle, sizeof(triangle));
+	models.tree = new Model(tree, sizeof(tree));
+	models.bushes = new Model(bushes, sizeof(bushes));
+	models.login = new Model(login, sizeof(login));
+	models.plain = new Model(plain, sizeof(plain), { 3, 3, 2 });
+	models.moon = new Model(moon, sizeof(moon), { 3, 3, 3 });
+	models.sun = new Model(sun, sizeof(sun), { 3, 3, 3 });
+	models.earth = new Model(earth, sizeof(earth), { 3, 3, 3 });
+	models.clock = new Model(clockModel, sizeof(clockModel), { 3, 3, 3 });
+	models.sphere = new Model(sphere, sizeof(sphere));
+	models.spaceStation = new Model(spaceStation, sizeof(spaceStation), { 3, 3, 3 });
+	models.spaceProbe = new Model(spaceProbe, sizeof(spaceProbe), { 3, 3, 3 });
+	models.astronaut = new Model(astronaut, sizeof(astronaut), { 3, 3, 3 });
+	models.plainTexture = new Model(plain, sizeof(plain), { 3, 3, 2 });
+
+	scenes.push_back(new TriangleScene(models.triangle, models.login, shaders.basic, shaders.login));
+	scenes.push_back(new ForestScene(models.tree, models.bushes, models.plain, models.clock, models.moon, models.login, models.sphere,
+		shaders.tree, shaders.bush, shaders.ground, shaders.clock, shaders.basic, shaders.login, shaders.lightSource));
+	scenes.push_back(new SolarSystemScene(models.sun, models.earth, models.moon, models.spaceStation, models.spaceProbe, models.astronaut, models.login,
+		shaders.sun, shaders.planetPhong, shaders.planetBlinn, shaders.login));
+	scenes.push_back(new BallsScene(models.sphere, models.login, shaders.constant, shaders.lambert, shaders.phong, shaders.blinn, shaders.login));
+	scenes.push_back(new LoginScene(models.login, shaders.login));
+	scenes.push_back(new NormalsScene(models.sphere, models.login, shaders.normalNone, shaders.normalModel, shaders.phong, shaders.login));
+	scenes.push_back(new BacklightScene(models.sphere, models.login, shaders.phongNoCheck, shaders.login));
+	scenes.push_back(new TextureScene(models.plainTexture, shaders.texture));
 
 	int width, height;
 	glfwGetFramebufferSize(window, &width, &height);
@@ -176,11 +220,11 @@ void Application::run()
 		glm::mat4 minuteRotation = glm::rotate(glm::mat4(1.0f), secondsOfDay / 3600.0f * -glm::two_pi<float>(), glm::vec3(0.0f, 0.0f, 1.0f));
 		glm::mat4 secondRotation = glm::rotate(glm::mat4(1.0f), secondsOfDay / 60.0f * -glm::two_pi<float>(), glm::vec3(0.0f, 0.0f, 1.0f));
 
-		clockShader->setShaderProgram();
-		clockShader->setUniform("hourRotation", hourRotation);
-		clockShader->setUniform("minuteRotation", minuteRotation);
-		clockShader->setUniform("secondRotation", secondRotation);
-		clockShader->resetShaderProgram();
+		shaders.clock->setShaderProgram();
+		shaders.clock->setUniform("hourRotation", hourRotation);
+		shaders.clock->setUniform("minuteRotation", minuteRotation);
+		shaders.clock->setUniform("secondRotation", secondRotation);
+		shaders.clock->resetShaderProgram();
 
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 

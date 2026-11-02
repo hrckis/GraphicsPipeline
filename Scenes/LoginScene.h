@@ -12,5 +12,5 @@ class ShaderProgram;
 
 class LoginScene : public Scene {
 public:
-	LoginScene(const Model* loginModel, const ShaderProgram* normalShader);
+	LoginScene(const Model* loginModel, ShaderProgram* loginShader);
 };

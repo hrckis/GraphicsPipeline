@@ -62,3 +62,8 @@ glm::vec3 Camera::getTarget() const
 	target.z = std::sin(alpha) * std::sin(fi);
 	return target;
 }
+
+glm::vec3 Camera::getPosition() const
+{
+	return eye;
+}

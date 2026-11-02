@@ -7,12 +7,17 @@ uniform mat4 modelMatrix = mat4(1.0);
 uniform mat4 viewMatrix = mat4(1.0);
 uniform mat4 projectionMatrix = mat4(1.0);
 
-out vec3 vertexColor;
-out vec3 vertexNormal;
+out vec3 worldPos;
+out vec3 worldNorm;
+out vec3 objectColor;
 
 void main()
 {
-	vertexColor = vec3(0.1, 0.4, 0.1);
-	vertexNormal = mat3(modelMatrix) * normal;
-	gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
+	objectColor = vec3(0.1, 0.4, 0.1);
+
+	vec4 pos = modelMatrix * vec4(position, 1.0);
+	worldPos = pos.xyz / pos.w;
+	mat3 normalMatrix = mat3(transpose(inverse(modelMatrix)));
+	worldNorm = normalize(normalMatrix * normal);
+	gl_Position = projectionMatrix * viewMatrix * pos;
 }

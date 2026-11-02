@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "Camera.h"
+#include "Light.h"
 
 class DrawableObject;
 class ShaderProgram;
@@ -30,9 +31,11 @@ public:
 	void draw() const;
 
 	Camera& getCamera();
+	Light& getLight();
 
 private:
 	std::vector<DrawableObject*> objects;
 	std::vector<ShaderProgram*> shaderPrograms;
 	Camera camera;
+	Light light;
 };

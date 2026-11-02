@@ -14,8 +14,9 @@
 
 class Shader;
 class Camera;
+class Light;
 
-class ShaderProgram : public Observer<Camera>
+class ShaderProgram : public Observer<Camera>, public Observer<Light>
 {
 public:
 	ShaderProgram(const Shader& vertexShader, const Shader& fragmentShader);
@@ -32,9 +33,11 @@ public:
 	void setUniform(const char* name, const glm::mat4& value) const;
 
 	void update(const Camera& camera) override;
+	void update(const Light& light) override;
 
 private:
 	GLuint id;
 	GLint getUniformLocation(const char* name) const;
+	bool hasUniform(const char* name) const;
 };
 

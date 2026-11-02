@@ -22,7 +22,15 @@ DrawableObject::~DrawableObject()
 
 void DrawableObject::draw() const
 {
+	//glm::mat4 modelMatrix = glm::mat4(
+	//	1.0f, 0.0f, 0.0f, 0.0f,
+	//	0.0f, 1.0f, 0.0f, 0.0f,
+	//	0.0f, 0.0f, 1.0f, 0.0f,
+	//	0.0f, 0.0f, 0.0f, 5.0f
+	//);
+
 	shaderProgram->setShaderProgram();
+	//shaderProgram->setUniform("modelMatrix", transformation->getMatrix() * modelMatrix);
 	shaderProgram->setUniform("modelMatrix", transformation->getMatrix());
 	model->draw();
 	shaderProgram->resetShaderProgram();

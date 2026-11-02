@@ -7,6 +7,7 @@
 #include "ShaderProgram.h"
 #include "Shader.h"
 #include "Camera.h"
+#include "Light.h"
 #include <cstdlib>
 #include <iostream>
 #include <glm/gtc/type_ptr.hpp>
@@ -60,6 +61,11 @@ GLint ShaderProgram::getUniformLocation(const char* name) const
 	return location;
 }
 
+bool ShaderProgram::hasUniform(const char* name) const
+{
+	return glGetUniformLocation(id, name) != -1;
+}
+
 void ShaderProgram::setUniform(const char* name, float value) const
 {
 	GLint location = getUniformLocation(name);
@@ -92,5 +98,15 @@ void ShaderProgram::update(const Camera& camera)
 	setShaderProgram();
 	setUniform("viewMatrix", camera.getViewMatrix());
 	setUniform("projectionMatrix", camera.getProjectionMatrix());
+	if (hasUniform("cameraPosition")) setUniform("cameraPosition", camera.getPosition());
+	resetShaderProgram();
+}
+
+void ShaderProgram::update(const Light& light)
+{
+	setShaderProgram();
+	if (hasUniform("lightPosition")) setUniform("lightPosition", light.getPosition());
+	if (hasUniform("lightColor")) setUniform("lightColor", light.getColor());
+	if (hasUniform("lightAttenuation")) setUniform("lightAttenuation", light.getAttenuation());
 	resetShaderProgram();
 }

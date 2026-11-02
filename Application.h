@@ -12,7 +12,48 @@
 #include "Controller.h"
 
 class ShaderProgram;
+class Model;
 class Scene;
+
+struct ShaderPrograms
+{
+	ShaderProgram* basic = nullptr;
+	ShaderProgram* login = nullptr;
+	ShaderProgram* lightSource = nullptr;
+	ShaderProgram* ground = nullptr;
+	ShaderProgram* tree = nullptr;
+	ShaderProgram* bush = nullptr;
+	ShaderProgram* clock = nullptr;
+	ShaderProgram* constant = nullptr;
+	ShaderProgram* lambert = nullptr;
+	ShaderProgram* phong = nullptr;
+	ShaderProgram* blinn = nullptr;
+	ShaderProgram* sun = nullptr;
+	ShaderProgram* planetPhong = nullptr;
+	ShaderProgram* planetBlinn = nullptr;
+	ShaderProgram* normalModel = nullptr;
+	ShaderProgram* normalNone = nullptr;
+	ShaderProgram* phongNoCheck = nullptr;
+	ShaderProgram* texture = nullptr;
+};
+
+struct Models
+{
+	Model* triangle = nullptr;
+	Model* tree = nullptr;
+	Model* bushes = nullptr;
+	Model* login = nullptr;
+	Model* plain = nullptr;
+	Model* moon = nullptr;
+	Model* sun = nullptr;
+	Model* earth = nullptr;
+	Model* clock = nullptr;
+	Model* sphere = nullptr;
+	Model* spaceStation = nullptr;
+	Model* spaceProbe = nullptr;
+	Model* astronaut = nullptr;
+	Model* plainTexture = nullptr;
+};
 
 class Application
 {
@@ -24,14 +65,7 @@ public:
 
 private:
 	GLFWwindow* window = nullptr;
-
-	ShaderProgram* basicShader = nullptr;
-	ShaderProgram* normalShader = nullptr;
-	ShaderProgram* groundShader = nullptr;
-	ShaderProgram* treeShader = nullptr;
-	ShaderProgram* bushShader = nullptr;
-	ShaderProgram* clockShader = nullptr;
-
+	ShaderPrograms shaders;
 	std::vector<Scene*> scenes;
 	Controller* controller = nullptr;
 

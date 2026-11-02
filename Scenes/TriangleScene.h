@@ -13,5 +13,5 @@ class ShaderProgram;
 
 class TriangleScene : public Scene {
 public:
-    TriangleScene(const Model* triangleModel, ShaderProgram* basic);
+    TriangleScene(const Model* triangleModel, const Model* loginModel, ShaderProgram* basic, ShaderProgram* loginShader);
 };

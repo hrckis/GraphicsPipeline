@@ -24,6 +24,7 @@ public:
 	void rotate(float deltaAlpha, float deltaFi);
 
 	void setAspectRatio(float aspectRatio);
+	glm::vec3 getPosition() const;
 
 private:
 	glm::vec3 eye = glm::vec3(0.0f);
@@ -32,7 +33,7 @@ private:
 	float alpha = glm::half_pi<float>();
 	float fi = -glm::half_pi<float>();
 
-	float fov = 60.0f;
+	float fov = 60.0f; // 150.0f;
 	float aspectRatio = 4.0f / 3.0f;
 	float zNear = 0.1f;
 	float zFar = 100.0f;

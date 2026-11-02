@@ -12,9 +12,10 @@
 #include "Transformations/TransformationComposite.h"
 #include <glm/trigonometric.hpp>
 
-TriangleScene::TriangleScene(const Model* triangleModel, ShaderProgram* basic)
+TriangleScene::TriangleScene(const Model* triangleModel, const Model* loginModel, ShaderProgram* basic, ShaderProgram* loginShader)
 {
     addShaderProgram(basic);
+    addShaderProgram(loginShader);
     getCamera().setPosition(glm::vec3(0.0f, 0.0f, 1.75f));
 
     addObject(new DrawableObject(triangleModel, basic, new Scale(0.4f)));
@@ -32,4 +33,9 @@ TriangleScene::TriangleScene(const Model* triangleModel, ShaderProgram* basic)
     transformationB->addTransformation(new Translation(glm::vec3(0.5f, 0.0f, 0.0f)));
     transformationB->addTransformation(new Scale(0.4f));
     addObject(new DrawableObject(triangleModel, basic, transformationB));
+
+    TransformationComposite* loginTransformation = new TransformationComposite();
+    loginTransformation->addTransformation(new Translation(glm::vec3(0.0f, -0.6f, -0.5f)));
+    loginTransformation->addTransformation(new Scale(0.4f));
+    addObject(new DrawableObject(loginModel, loginShader, loginTransformation));
 }

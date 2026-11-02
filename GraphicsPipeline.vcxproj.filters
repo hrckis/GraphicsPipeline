@@ -81,13 +81,28 @@
     <ClCompile Include="Scenes\SolarSystemScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Scenes\ClockScene.cpp">
-      <Filter>Scenes</Filter>
-    </ClCompile>
     <ClCompile Include="Controller.cpp">
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>
     <ClCompile Include="Camera.cpp">
+      <Filter>Zdrojové soubory</Filter>
+    </ClCompile>
+    <ClCompile Include="Light.cpp">
+      <Filter>Zdrojové soubory</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\BallsScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\NormalsScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\BacklightScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\TextureScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="stb_image.cpp">
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>
   </ItemGroup>
@@ -110,21 +125,48 @@
     <None Include="Shaders\bush.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\shaded.frag">
+    <None Include="Shaders\ground.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\ground.frag">
+    <None Include="Shaders\lightSource.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\hud.vert">
+    <None Include="Shaders\light.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\lightColor.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\normalModel.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\normalNone.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\phongNoCheck.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\constant.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\lambert.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\phong.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\blinn.frag">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\texture.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\texture.frag">
       <Filter>Shaders</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Models\bushes.h">
-      <Filter>Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Models\gift.h">
       <Filter>Models</Filter>
     </ClInclude>
     <ClInclude Include="Models\plain.h">
@@ -133,20 +175,11 @@
     <ClInclude Include="Models\sphere.h">
       <Filter>Models</Filter>
     </ClInclude>
-    <ClInclude Include="Models\suzi_flat.h">
-      <Filter>Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Models\suzi_smooth.h">
-      <Filter>Models</Filter>
-    </ClInclude>
     <ClInclude Include="Models\tree.h">
       <Filter>Models</Filter>
     </ClInclude>
     <ClInclude Include="Application.h">
       <Filter>Hlavičkové soubory</Filter>
-    </ClInclude>
-    <ClInclude Include="Models\square.h">
-      <Filter>Models</Filter>
     </ClInclude>
     <ClInclude Include="Models\triangle.h">
       <Filter>Models</Filter>
@@ -208,10 +241,16 @@
     <ClInclude Include="Scenes\SolarSystemScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Scenes\ClockScene.h">
-      <Filter>Scenes</Filter>
-    </ClInclude>
     <ClInclude Include="Models\clock.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\spaceStation.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\spaceProbe.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\spaceAstronaut.h">
       <Filter>Models</Filter>
     </ClInclude>
     <ClInclude Include="Controller.h">
@@ -220,11 +259,26 @@
     <ClInclude Include="Camera.h">
       <Filter>Hlavičkové soubory</Filter>
     </ClInclude>
+    <ClInclude Include="Light.h">
+      <Filter>Hlavičkové soubory</Filter>
+    </ClInclude>
     <ClInclude Include="Observer\Observer.h">
       <Filter>Observer</Filter>
     </ClInclude>
     <ClInclude Include="Observer\Subject.h">
       <Filter>Observer</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\BallsScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\NormalsScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\BacklightScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\TextureScene.h">
+      <Filter>Scenes</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

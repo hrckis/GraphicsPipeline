@@ -69,14 +69,14 @@ void Controller::resize(int width, int height)
 	if (width == 0 || height == 0)
 		return;
 
-	for (Scene* scene : scenes)
+	for (Scene* scene : scenes) {
 		scene->getCamera().setAspectRatio((float)width / (float)height);
+	}
 }
 
 bool Controller::setActiveScene(int index)
 {
-	if (index < 0 || index >= (int)scenes.size())
-		return false;
+	if (index < 0 || index >= (int)scenes.size()) return false;
 
 	getActiveScene().deactivate();
 	activeScene = index;

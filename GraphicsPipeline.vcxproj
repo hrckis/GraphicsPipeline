@@ -77,7 +77,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm;$(ProjectDir)Libraries\stb</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -97,7 +97,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm;$(ProjectDir)Libraries\stb</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -115,7 +115,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm;$(ProjectDir)Libraries\stb</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -136,7 +136,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Libraries\glad\include;$(ProjectDir)Libraries\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libraries\glm;$(ProjectDir)Libraries\stb</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -151,19 +151,24 @@
   <ItemGroup>
     <ClCompile Include="Application.cpp" />
     <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="Light.cpp" />
     <ClCompile Include="glad.cpp" />
     <ClCompile Include="Controller.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="DrawableObject.cpp" />
     <ClCompile Include="Model.cpp" />
+    <ClCompile Include="Scenes\BallsScene.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderProgram.cpp" />
     <ClCompile Include="Scenes\ForestScene.cpp" />
     <ClCompile Include="Scenes\LoginScene.cpp" />
-    <ClCompile Include="Scenes\ClockScene.cpp" />
+    <ClCompile Include="Scenes\NormalsScene.cpp" />
+    <ClCompile Include="Scenes\BacklightScene.cpp" />
+    <ClCompile Include="Scenes\TextureScene.cpp" />
     <ClCompile Include="Scenes\Scene.cpp" />
     <ClCompile Include="Scenes\SolarSystemScene.cpp" />
     <ClCompile Include="Scenes\TriangleScene.cpp" />
+    <ClCompile Include="stb_image.cpp" />
     <ClCompile Include="Transformations\DynamicRotation.cpp" />
     <ClCompile Include="Transformations\Rotation.cpp" />
     <ClCompile Include="Transformations\Scale.cpp" />
@@ -172,45 +177,58 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\basic.frag" />
+    <None Include="Shaders\blinn.frag" />
     <None Include="Shaders\bush.vert" />
     <None Include="Shaders\clock.vert" />
-    <None Include="Shaders\ground.frag" />
-    <None Include="Shaders\hud.vert" />
+    <None Include="Shaders\constant.frag" />
+    <None Include="Shaders\lambert.frag" />
+    <None Include="Shaders\ground.vert" />
     <None Include="Shaders\normal.frag" />
-    <None Include="Shaders\shaded.frag" />
+    <None Include="Shaders\light.vert" />
+    <None Include="Shaders\lightColor.vert" />
+    <None Include="Shaders\normalModel.vert" />
+    <None Include="Shaders\normalNone.vert" />
+    <None Include="Shaders\phong.frag" />
+    <None Include="Shaders\lightSource.frag" />
+    <None Include="Shaders\phongNoCheck.frag" />
+    <None Include="Shaders\texture.frag" />
+    <None Include="Shaders\texture.vert" />
     <None Include="Shaders\transform.vert" />
     <None Include="Shaders\tree.vert" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Application.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="Light.h" />
     <ClInclude Include="Controller.h" />
     <ClInclude Include="Observer\Observer.h" />
     <ClInclude Include="Observer\Subject.h" />
     <ClInclude Include="Models\bushes.h" />
     <ClInclude Include="Models\clock.h" />
     <ClInclude Include="Models\earth.h" />
-    <ClInclude Include="Models\gift.h" />
     <ClInclude Include="Models\login.h" />
     <ClInclude Include="Models\moon.h" />
     <ClInclude Include="Models\plain.h" />
+    <ClInclude Include="Models\spaceAstronaut.h" />
+    <ClInclude Include="Models\spaceProbe.h" />
+    <ClInclude Include="Models\spaceStation.h" />
     <ClInclude Include="Models\sphere.h" />
     <ClInclude Include="Models\sun.h" />
-    <ClInclude Include="Models\suzi_flat.h" />
-    <ClInclude Include="Models\suzi_smooth.h" />
     <ClInclude Include="Models\tree.h" />
     <ClInclude Include="Models\triangle.h" />
     <ClInclude Include="DrawableObject.h" />
     <ClInclude Include="Model.h" />
+    <ClInclude Include="Scenes\BallsScene.h" />
+    <ClInclude Include="Scenes\NormalsScene.h" />
+    <ClInclude Include="Scenes\BacklightScene.h" />
+    <ClInclude Include="Scenes\TextureScene.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShaderProgram.h" />
     <ClInclude Include="Scenes\ForestScene.h" />
     <ClInclude Include="Scenes\LoginScene.h" />
-    <ClInclude Include="Scenes\ClockScene.h" />
     <ClInclude Include="Scenes\Scene.h" />
     <ClInclude Include="Scenes\SolarSystemScene.h" />
     <ClInclude Include="Scenes\TriangleScene.h" />
-    <ClInclude Include="Models\square.h" />
     <ClInclude Include="Transformations\DynamicRotation.h" />
     <ClInclude Include="Transformations\Rotation.h" />
     <ClInclude Include="Transformations\Scale.h" />
