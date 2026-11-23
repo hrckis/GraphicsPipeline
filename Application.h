@@ -8,69 +8,42 @@
 #include <vector>
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
-
-#include "Controller.h"
+#include <glm/vec3.hpp>
 
 class ShaderProgram;
-class Model;
 class Scene;
-
-struct ShaderPrograms
-{
-	ShaderProgram* basic = nullptr;
-	ShaderProgram* login = nullptr;
-	ShaderProgram* lightSource = nullptr;
-	ShaderProgram* ground = nullptr;
-	ShaderProgram* tree = nullptr;
-	ShaderProgram* bush = nullptr;
-	ShaderProgram* clock = nullptr;
-	ShaderProgram* constant = nullptr;
-	ShaderProgram* lambert = nullptr;
-	ShaderProgram* phong = nullptr;
-	ShaderProgram* blinn = nullptr;
-	ShaderProgram* sun = nullptr;
-	ShaderProgram* planetPhong = nullptr;
-	ShaderProgram* planetBlinn = nullptr;
-	ShaderProgram* normalModel = nullptr;
-	ShaderProgram* normalNone = nullptr;
-	ShaderProgram* phongNoCheck = nullptr;
-	ShaderProgram* texture = nullptr;
-};
-
-struct Models
-{
-	Model* triangle = nullptr;
-	Model* tree = nullptr;
-	Model* bushes = nullptr;
-	Model* login = nullptr;
-	Model* plain = nullptr;
-	Model* moon = nullptr;
-	Model* sun = nullptr;
-	Model* earth = nullptr;
-	Model* clock = nullptr;
-	Model* sphere = nullptr;
-	Model* spaceStation = nullptr;
-	Model* spaceProbe = nullptr;
-	Model* astronaut = nullptr;
-	Model* plainTexture = nullptr;
-};
 
 class Application
 {
 public:
 	void initialization();
-	void createShaders();
-	void createModels();
+	void createScenes();
 	void run();
 
 private:
 	GLFWwindow* window = nullptr;
-	ShaderPrograms shaders;
+	ShaderProgram* clockShader = nullptr;
 	std::vector<Scene*> scenes;
-	Controller* controller = nullptr;
+	int activeScene = 0;
+	double lastX = 0.0;
+	double lastY = 0.0;
+
+	enum class Mode { Select, Insert, Path };
+	Mode mode = Mode::Select;
+	bool hasPathStart = false;
+	glm::vec3 pathStart = glm::vec3(0.0f);
+
+	void update(float deltaTime);
+	void onKey(int key, int action);
+	void onCursorMove(double x, double y);
+	void resize(int width, int height);
+	void onMouseButton(int button, int action);
+	bool setActiveScene(int index);
+	Scene& getActiveScene() const;
 
 	static void error_callback(int error, const char* description);
 	static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
 	static void cursor_position_callback(GLFWwindow* window, double x, double y);
 	static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
+	static void mouse_button_callback(GLFWwindow* window, int button, int action, int mods);
 };

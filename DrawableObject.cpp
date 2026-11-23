@@ -8,16 +8,27 @@
 
 #include "Model.h"
 #include "ShaderProgram.h"
+#include "Texture.h"
 #include "Transformations/Transformation.h"
 
-DrawableObject::DrawableObject(const Model* model, const ShaderProgram* shaderProgram, Transformation* transformation)
-	: model(model), shaderProgram(shaderProgram), transformation(transformation)
+DrawableObject::DrawableObject(const Model* model, const ShaderProgram* shaderProgram, Transformation* transformation, const Texture* texture)
+	: model(model), shaderProgram(shaderProgram), transformation(transformation), texture(texture)
 {
 }
 
 DrawableObject::~DrawableObject()
 {
 	delete transformation;
+}
+
+void DrawableObject::setID(int id)
+{
+	this->id = id;
+}
+
+int DrawableObject::getID() const
+{
+	return id;
 }
 
 void DrawableObject::draw() const
@@ -32,6 +43,11 @@ void DrawableObject::draw() const
 	shaderProgram->setShaderProgram();
 	//shaderProgram->setUniform("modelMatrix", transformation->getMatrix() * modelMatrix);
 	shaderProgram->setUniform("modelMatrix", transformation->getMatrix());
+	if (texture)
+	{
+		texture->bind();
+		shaderProgram->setUniform("samplerTexture", (GLint)texture->getUnit());
+	}
 	model->draw();
 	shaderProgram->resetShaderProgram();
 }

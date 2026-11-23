@@ -7,9 +7,10 @@
 #include "ShaderProgram.h"
 #include "Shader.h"
 #include "Camera.h"
-#include "Light.h"
+#include "Lights/Light.h"
 #include <cstdlib>
 #include <iostream>
+#include <string>
 #include <glm/gtc/type_ptr.hpp>
 
 ShaderProgram::ShaderProgram(const Shader& vertexShader, const Shader& fragmentShader)
@@ -40,7 +41,9 @@ ShaderProgram::~ShaderProgram()
 
 bool ShaderProgram::setShaderProgram() const
 {
-	if (id == 0) return false;
+	if (id == 0) 
+		return false;
+
 	glUseProgram(id);
 	return true;
 }
@@ -64,6 +67,15 @@ GLint ShaderProgram::getUniformLocation(const char* name) const
 bool ShaderProgram::hasUniform(const char* name) const
 {
 	return glGetUniformLocation(id, name) != -1;
+}
+
+void ShaderProgram::setUniform(const char* name, int value) const
+{
+	GLint location = getUniformLocation(name);
+	if (location != -1)
+	{
+		glUniform1i(location, value);
+	}
 }
 
 void ShaderProgram::setUniform(const char* name, float value) const
@@ -93,6 +105,20 @@ void ShaderProgram::setUniform(const char* name, const glm::mat4& value) const
 	}
 }
 
+void ShaderProgram::setNumberOfLights(int count)
+{
+	setShaderProgram();
+	if (hasUniform("numberOfLights")) setUniform("numberOfLights", count);
+	resetShaderProgram();
+}
+
+void ShaderProgram::setAmbient(const glm::vec3& ambient)
+{
+	setShaderProgram();
+	if (hasUniform("ambientColor")) setUniform("ambientColor", ambient);
+	resetShaderProgram();
+}
+
 void ShaderProgram::update(const Camera& camera)
 {
 	setShaderProgram();
@@ -104,9 +130,16 @@ void ShaderProgram::update(const Camera& camera)
 
 void ShaderProgram::update(const Light& light)
 {
+	std::string name = "lights[" + std::to_string(light.getIndex()) + "]";
+	if (!hasUniform((name + ".color").c_str())) return;
+
 	setShaderProgram();
-	if (hasUniform("lightPosition")) setUniform("lightPosition", light.getPosition());
-	if (hasUniform("lightColor")) setUniform("lightColor", light.getColor());
-	if (hasUniform("lightAttenuation")) setUniform("lightAttenuation", light.getAttenuation());
+	setUniform((name + ".type").c_str(), (int)light.getType());
+	setUniform((name + ".position").c_str(), light.getPosition());
+	setUniform((name + ".direction").c_str(), light.getDirection());
+	setUniform((name + ".color").c_str(), light.getColor());
+	setUniform((name + ".attenuation").c_str(), light.getAttenuation());
+	setUniform((name + ".alpha").c_str(), light.getAlpha());
+	setUniform((name + ".beta").c_str(), light.getBeta());
 	resetShaderProgram();
 }

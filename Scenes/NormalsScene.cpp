@@ -10,6 +10,7 @@
 #include "Transformations/Translation.h"
 #include "Transformations/Rotation.h"
 #include "Transformations/Scale.h"
+#include "Lights/Light.h"
 #include <glm/gtc/constants.hpp>
 
 NormalsScene::NormalsScene(const Model* sphereModel, const Model* loginModel,
@@ -21,6 +22,8 @@ NormalsScene::NormalsScene(const Model* sphereModel, const Model* loginModel,
 	addShaderProgram(loginShader);
 
 	getCamera().setPosition(glm::vec3(0.0f, 0.0f, 2.0f));
+
+	addLight(new Light(LightType::Point));
 
 	TransformationComposite* topTransformation = new TransformationComposite();
 	topTransformation->addTransformation(new Translation(glm::vec3(0.0f, 0.75f, 0.0f)));

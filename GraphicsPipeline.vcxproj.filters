@@ -28,6 +28,9 @@
     <Filter Include="Observer">
       <UniqueIdentifier>{c7d24a91-5e3b-4f80-b6a2-1f9e8d3c5b46}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Lights">
+      <UniqueIdentifier>{4e2a7c19-8b3d-4f6e-9a51-d07c3e8b2f64}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -54,7 +57,12 @@
     <ClCompile Include="Scenes\Scene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Transformations\DynamicRotation.cpp">
+    <ClCompile Include="Transformations\LineMovement.cpp">
+      <Filter>Transformations</Filter>
+    </ClCompile>
+    <ClCompile Include="Transformations\RandomMovement.cpp">
+      <Filter>Transformations</Filter>
+    </ClCompile>    <ClCompile Include="Transformations\DynamicRotation.cpp">
       <Filter>Transformations</Filter>
     </ClCompile>
     <ClCompile Include="Transformations\Rotation.cpp">
@@ -69,9 +77,6 @@
     <ClCompile Include="Transformations\Translation.cpp">
       <Filter>Transformations</Filter>
     </ClCompile>
-    <ClCompile Include="Scenes\TriangleScene.cpp">
-      <Filter>Scenes</Filter>
-    </ClCompile>
     <ClCompile Include="Scenes\ForestScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
@@ -81,13 +86,22 @@
     <ClCompile Include="Scenes\SolarSystemScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Controller.cpp">
-      <Filter>Zdrojové soubory</Filter>
+    <ClCompile Include="Observer\Subject.cpp">
+      <Filter>Observer</Filter>
     </ClCompile>
     <ClCompile Include="Camera.cpp">
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>
-    <ClCompile Include="Light.cpp">
+    <ClCompile Include="Lights\Light.cpp">
+      <Filter>Lights</Filter>
+    </ClCompile>
+    <ClCompile Include="Texture.cpp">
+      <Filter>Zdrojové soubory</Filter>
+    </ClCompile>
+    <ClCompile Include="CubeMap.cpp">
+      <Filter>Zdrojové soubory</Filter>
+    </ClCompile>
+    <ClCompile Include="Skybox.cpp">
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>
     <ClCompile Include="Scenes\BallsScene.cpp">
@@ -99,7 +113,13 @@
     <ClCompile Include="Scenes\BacklightScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Scenes\TextureScene.cpp">
+    <ClCompile Include="Scenes\TerrainScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\ClassScene.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\ShrekScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
     <ClCompile Include="stb_image.cpp">
@@ -107,6 +127,12 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Shaders\texturePhong.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\texturePhong.frag">
+      <Filter>Shaders</Filter>
+    </None>
     <None Include="Shaders\basic.frag">
       <Filter>Shaders</Filter>
     </None>
@@ -161,6 +187,12 @@
     <None Include="Shaders\texture.vert">
       <Filter>Shaders</Filter>
     </None>
+    <None Include="Shaders\skybox.vert">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Shaders\skybox.frag">
+      <Filter>Shaders</Filter>
+    </None>
     <None Include="Shaders\texture.frag">
       <Filter>Shaders</Filter>
     </None>
@@ -172,6 +204,30 @@
     <ClInclude Include="Models\plain.h">
       <Filter>Models</Filter>
     </ClInclude>
+    <ClInclude Include="Models\whiteboard.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\toilet.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\skybox.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\shrek.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\fiona.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\eb408.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\terrain.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\door.h">
+      <Filter>Models</Filter>
+    </ClInclude>
     <ClInclude Include="Models\sphere.h">
       <Filter>Models</Filter>
     </ClInclude>
@@ -180,9 +236,6 @@
     </ClInclude>
     <ClInclude Include="Application.h">
       <Filter>Hlavičkové soubory</Filter>
-    </ClInclude>
-    <ClInclude Include="Models\triangle.h">
-      <Filter>Models</Filter>
     </ClInclude>
     <ClInclude Include="Models\login.h">
       <Filter>Models</Filter>
@@ -202,7 +255,12 @@
     <ClInclude Include="Scenes\Scene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Transformations\DynamicRotation.h">
+    <ClInclude Include="Transformations\LineMovement.h">
+      <Filter>Transformations</Filter>
+    </ClInclude>
+    <ClInclude Include="Transformations\RandomMovement.h">
+      <Filter>Transformations</Filter>
+    </ClInclude>    <ClInclude Include="Transformations\DynamicRotation.h">
       <Filter>Transformations</Filter>
     </ClInclude>
     <ClInclude Include="Transformations\Rotation.h">
@@ -219,9 +277,6 @@
     </ClInclude>
     <ClInclude Include="Transformations\Translation.h">
       <Filter>Transformations</Filter>
-    </ClInclude>
-    <ClInclude Include="Scenes\TriangleScene.h">
-      <Filter>Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Scenes\ForestScene.h">
       <Filter>Scenes</Filter>
@@ -253,13 +308,19 @@
     <ClInclude Include="Models\spaceAstronaut.h">
       <Filter>Models</Filter>
     </ClInclude>
-    <ClInclude Include="Controller.h">
-      <Filter>Hlavičkové soubory</Filter>
-    </ClInclude>
     <ClInclude Include="Camera.h">
       <Filter>Hlavičkové soubory</Filter>
     </ClInclude>
-    <ClInclude Include="Light.h">
+    <ClInclude Include="Lights\Light.h">
+      <Filter>Lights</Filter>
+    </ClInclude>
+    <ClInclude Include="Texture.h">
+      <Filter>Hlavičkové soubory</Filter>
+    </ClInclude>
+    <ClInclude Include="CubeMap.h">
+      <Filter>Hlavičkové soubory</Filter>
+    </ClInclude>
+    <ClInclude Include="Skybox.h">
       <Filter>Hlavičkové soubory</Filter>
     </ClInclude>
     <ClInclude Include="Observer\Observer.h">
@@ -277,7 +338,13 @@
     <ClInclude Include="Scenes\BacklightScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Scenes\TextureScene.h">
+    <ClInclude Include="Scenes\TerrainScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\ClassScene.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\ShrekScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
   </ItemGroup>

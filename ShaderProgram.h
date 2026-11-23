@@ -16,7 +16,7 @@ class Shader;
 class Camera;
 class Light;
 
-class ShaderProgram : public Observer<Camera>, public Observer<Light>
+class ShaderProgram : public Observer
 {
 public:
 	ShaderProgram(const Shader& vertexShader, const Shader& fragmentShader);
@@ -28,9 +28,12 @@ public:
 	bool setShaderProgram() const;
 	void resetShaderProgram() const;
 
+	void setUniform(const char* name, int value) const;
 	void setUniform(const char* name, float value) const;
 	void setUniform(const char* name, const glm::vec3& value) const;
 	void setUniform(const char* name, const glm::mat4& value) const;
+	void setNumberOfLights(int count);
+	void setAmbient(const glm::vec3& ambient);
 
 	void update(const Camera& camera) override;
 	void update(const Light& light) override;

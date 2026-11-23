@@ -10,6 +10,7 @@
 #include "Transformations/Translation.h"
 #include "Transformations/Scale.h"
 #include "Transformations/DynamicRotation.h"
+#include "Lights/Light.h"
 
 BallsScene::BallsScene(const Model* sphereModel, const Model* loginModel, ShaderProgram* constantShader, ShaderProgram* lambertShader,
 	ShaderProgram* phongShader, ShaderProgram* blinnShader, ShaderProgram* loginShader)
@@ -21,6 +22,8 @@ BallsScene::BallsScene(const Model* sphereModel, const Model* loginModel, Shader
 	addShaderProgram(loginShader);
 
 	getCamera().setPosition(glm::vec3(0.0f, 0.0f, 2.0f));
+
+	addLight(new Light(LightType::Point));
 
 	TransformationComposite* sphereTransformation1 = new TransformationComposite();
 	sphereTransformation1->addTransformation(new Translation(glm::vec3(0.0f, 0.75f, 0.0f)));

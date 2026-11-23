@@ -9,13 +9,12 @@
 #include <ctime>
 #include <glm/gtc/constants.hpp>
 #include <glm/ext/matrix_transform.hpp>
-#include <stb_image.h>
+#include <glm/ext/matrix_projection.hpp>
 
 #include "Application.h"
 #include "Models/tree.h"
 #include "Models/bushes.h"
 #include "Models/login.h"
-#include "Models/triangle.h"
 #include "Models/moon.h"
 #include "Models/sun.h"
 #include "Models/earth.h"
@@ -25,17 +24,28 @@
 #include "Models/spaceStation.h"
 #include "Models/spaceProbe.h"
 #include "Models/spaceAstronaut.h"
-#include "Scenes/TriangleScene.h"
+#include "Models/shrek.h"
+#include "Models/fiona.h"
+#include "Models/toilet.h"
+#include "Models/door.h"
+#include "Models/whiteboard.h"
+#include "Models/skybox.h"
+#include "Models/eb408.h"
+#include "Models/terrain.h"
 #include "Scenes/ForestScene.h"
 #include "Scenes/LoginScene.h"
 #include "Scenes/SolarSystemScene.h"
 #include "Scenes/BallsScene.h"
 #include "Scenes/NormalsScene.h"
 #include "Scenes/BacklightScene.h"
-#include "Scenes/TextureScene.h"
+#include "Scenes/TerrainScene.h"
+#include "Scenes/ShrekScene.h"
+#include "Scenes/ClassScene.h"
 #include "Shader.h"
 #include "ShaderProgram.h"
 #include "Model.h"
+#include "Texture.h"
+#include "CubeMap.h"
 
 void Application::error_callback(int error, const char* description)
 {
@@ -45,19 +55,175 @@ void Application::error_callback(int error, const char* description)
 void Application::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
 	Application* app = (Application*)glfwGetWindowUserPointer(window);
-	app->controller->onKey(key, action);
+	app->onKey(key, action);
 }
 
 void Application::cursor_position_callback(GLFWwindow* window, double x, double y)
 {
 	Application* app = (Application*)glfwGetWindowUserPointer(window);
-	app->controller->onCursorMove(x, y);
+	app->onCursorMove(x, y);
 }
 
 void Application::framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
 	Application* app = (Application*)glfwGetWindowUserPointer(window);
-	app->controller->resize(width, height);
+	app->resize(width, height);
+}
+
+void Application::mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
+{
+	Application* app = (Application*)glfwGetWindowUserPointer(window);
+	app->onMouseButton(button, action);
+}
+
+void Application::onMouseButton(int button, int action)
+{
+	if (button != GLFW_MOUSE_BUTTON_LEFT || action != GLFW_PRESS)
+		return;
+
+	int width, height;
+	glfwGetFramebufferSize(window, &width, &height);
+
+	GLbyte color[4];
+	GLfloat depth;
+	GLuint index;
+
+	GLint x = (GLint)lastX;
+	GLint y = (GLint)lastY;
+	int newy = height - y;
+
+	glReadPixels(x, newy, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, color);
+	glReadPixels(x, newy, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &depth);
+	glReadPixels(x, newy, 1, 1, GL_STENCIL_INDEX, GL_UNSIGNED_INT, &index);
+
+	printf("Clicked on pixel %d, %d, color %02hhx%02hhx%02hhx%02hhx, depth %f, stencil index %u\n",
+		x, y, color[0], color[1], color[2], color[3], depth, index);
+
+	Camera& camera = getActiveScene().getCamera();
+	glm::vec3 screenX = glm::vec3(x, newy, depth);
+	glm::vec4 viewPort = glm::vec4(0, 0, width, height);
+	glm::vec3 pos = glm::unProject(screenX, camera.getViewMatrix(), camera.getProjectionMatrix(), viewPort);
+
+	printf("unProject [%f,%f,%f]\n", pos.x, pos.y, pos.z);
+
+	Scene& scene = getActiveScene();
+
+	if (mode == Mode::Select)
+		scene.select((int)index);
+	else if (depth < 1.0f && mode == Mode::Insert)
+		scene.placeModel(pos, (int)index);
+	else if (depth < 1.0f && mode == Mode::Path)
+	{
+		if (!hasPathStart)
+		{
+			pathStart = pos;
+			hasPathStart = true;
+			printf("Point A set\n");
+		}
+		else
+		{
+			scene.addMovingModel(pathStart, pos);
+			hasPathStart = false;
+			printf("Point B set\n");
+		}
+	}
+}
+
+void Application::update(float deltaTime)
+{
+	const float speed = 5.0f;
+	Camera& camera = getActiveScene().getCamera();
+	float distance = speed * deltaTime;
+
+	if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) camera.moveForward(distance);
+	if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) camera.moveForward(-distance);
+	if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) camera.moveRight(distance);
+	if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) camera.moveRight(-distance);
+}
+
+void Application::onKey(int key, int action)
+{
+	if (action != GLFW_PRESS) return;
+
+	if (key == GLFW_KEY_ESCAPE) 
+	{
+		glfwSetWindowShouldClose(window, GL_TRUE);
+	}
+
+	if (key == GLFW_KEY_V) {
+		mode = Mode::Select;
+		printf("select\n");
+	}
+	if (key == GLFW_KEY_I) {
+		mode = Mode::Insert;
+		printf("insert\n");
+	}
+	if (key == GLFW_KEY_P) {
+		mode = Mode::Path;
+		hasPathStart = false;
+		printf("path\n");
+	}
+	if (key == GLFW_KEY_F) {
+		getActiveScene().toggleFlashlight();
+		printf("flashlight\n");
+	}
+
+	int index;
+	if (key >= GLFW_KEY_KP_1 && key <= GLFW_KEY_KP_9)
+	{
+		index = key - GLFW_KEY_KP_1;
+	}
+	else
+	{
+		return;
+	}
+
+	if (setActiveScene(index))
+	{
+		printf("Active scene: %d\n", index + 1);
+	}
+}
+
+void Application::onCursorMove(double x, double y)
+{
+	if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS)
+	{
+		const float sensitivity = 0.005f;
+		float deltaAlpha = (float)(y - lastY) * sensitivity;
+		float deltaFi = (float)(x - lastX) * sensitivity;
+		getActiveScene().getCamera().rotate(deltaAlpha, deltaFi);
+	}
+
+	lastX = x;
+	lastY = y;
+}
+
+void Application::resize(int width, int height)
+{
+	glViewport(0, 0, width, height);
+
+	if (width == 0 || height == 0)
+		return;
+
+	for (Scene* scene : scenes) {
+		scene->getCamera().setAspectRatio((float)width / (float)height);
+	}
+}
+
+bool Application::setActiveScene(int index)
+{
+	if (index < 0 || index >= (int)scenes.size()) return false;
+
+	getActiveScene().deactivate();
+	activeScene = index;
+	getActiveScene().activate();
+	hasPathStart = false;
+	return true;
+}
+
+Scene& Application::getActiveScene() const
+{
+	return *scenes[activeScene];
 }
 
 void Application::initialization()
@@ -65,8 +231,11 @@ void Application::initialization()
 	glfwSetErrorCallback(error_callback);
 
 	if (!glfwInit())
+	{ 
 		exit(EXIT_FAILURE);
+	}
 
+	glfwWindowHint(GLFW_SAMPLES, 4);
 	window = glfwCreateWindow(800, 600, "ZPG", NULL, NULL);
 	if (!window)
 	{
@@ -90,18 +259,24 @@ void Application::initialization()
 	int major, minor, revision;
 	glfwGetVersion(&major, &minor, &revision);
 	printf("Using GLFW %i.%i.%i\n", major, minor, revision);
-
-	controller = new Controller(window, scenes);
+	int a;
+	glGetIntegerv(GL_MAX_TEXTURE_IMAGE_UNITS, &a);
+	printf("Texture units: %d\n", a);
 
 	glfwSetWindowUserPointer(window, this);
 	glfwSetKeyCallback(window, key_callback);
 	glfwSetCursorPosCallback(window, cursor_position_callback);
 	glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+	glfwSetMouseButtonCallback(window, mouse_button_callback);
 
+	glEnable(GL_STENCIL_TEST);
+	glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
 	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_MULTISAMPLE);
+	glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
 }
 
-void Application::createShaders()
+void Application::createScenes()
 {
 	Shader transformVertex(GL_VERTEX_SHADER, "Shaders/transform.vert");
 	Shader treeVertex(GL_VERTEX_SHADER, "Shaders/tree.vert");
@@ -122,79 +297,96 @@ void Application::createShaders()
 	Shader phongNoCheckFragment(GL_FRAGMENT_SHADER, "Shaders/phongNoCheck.frag");
 	Shader textureVertex(GL_VERTEX_SHADER, "Shaders/texture.vert");
 	Shader textureFragment(GL_FRAGMENT_SHADER, "Shaders/texture.frag");
+	Shader texturePhongVertex(GL_VERTEX_SHADER, "Shaders/texturePhong.vert");
+	Shader texturePhongFragment(GL_FRAGMENT_SHADER, "Shaders/texturePhong.frag");
+	Shader skyboxVertex(GL_VERTEX_SHADER, "Shaders/skybox.vert");
+	Shader skyboxFragment(GL_FRAGMENT_SHADER, "Shaders/skybox.frag");
 
-	shaders.basic = new ShaderProgram(transformVertex, basicFragment);
-	shaders.login = new ShaderProgram(transformVertex, normalFragment);
-	shaders.lightSource = new ShaderProgram(transformVertex, lightSourceFragment);
-	shaders.ground = new ShaderProgram(groundVertex, phongFragment);
-	shaders.tree = new ShaderProgram(treeVertex, phongFragment);
-	shaders.bush = new ShaderProgram(bushVertex, phongFragment);
-	shaders.clock = new ShaderProgram(clockVertex, phongFragment);
+	ShaderProgram* basicShader = new ShaderProgram(transformVertex, basicFragment);
+	ShaderProgram* loginShader = new ShaderProgram(transformVertex, normalFragment);
+	ShaderProgram* lightSourceShader = new ShaderProgram(transformVertex, lightSourceFragment);
+	ShaderProgram* orangeShader = new ShaderProgram(transformVertex, lightSourceFragment);
+	orangeShader->setShaderProgram();
+	orangeShader->setUniform("color", glm::vec3(1.0f, 0.5f, 0.1f));
+	orangeShader->resetShaderProgram();
+	ShaderProgram* groundShader = new ShaderProgram(groundVertex, texturePhongFragment);
+	groundShader->setShaderProgram();
+	groundShader->setUniform("specularStrength", 0.1f);
+	groundShader->resetShaderProgram();
+	ShaderProgram* treeShader = new ShaderProgram(treeVertex, phongFragment);
+	ShaderProgram* bushShader = new ShaderProgram(bushVertex, phongFragment);
+	clockShader = new ShaderProgram(clockVertex, phongFragment);
 
-	shaders.constant = new ShaderProgram(lightVertex, constantFragment);
-	shaders.lambert = new ShaderProgram(lightVertex, lambertFragment);
-	shaders.phong = new ShaderProgram(lightVertex, phongFragment);
-	shaders.blinn = new ShaderProgram(lightVertex, blinnFragment);
+	ShaderProgram* constantShader = new ShaderProgram(lightVertex, constantFragment);
+	ShaderProgram* lambertShader = new ShaderProgram(lightVertex, lambertFragment);
+	ShaderProgram* phongShader = new ShaderProgram(lightVertex, phongFragment);
+	ShaderProgram* blinnShader = new ShaderProgram(lightVertex, blinnFragment);
 
-	shaders.sun = new ShaderProgram(lightColorVertex, constantFragment);
-	shaders.planetPhong = new ShaderProgram(lightColorVertex, phongFragment);
-	shaders.planetBlinn = new ShaderProgram(lightColorVertex, blinnFragment);
+	ShaderProgram* sunShader = new ShaderProgram(lightColorVertex, constantFragment);
+	ShaderProgram* planetPhongShader = new ShaderProgram(lightColorVertex, phongFragment);
+	ShaderProgram* planetBlinnShader = new ShaderProgram(lightColorVertex, blinnFragment);
 
-	shaders.normalModel = new ShaderProgram(normalModelVertex, phongFragment);
-	shaders.normalNone = new ShaderProgram(normalNoneVertex, phongFragment);
+	ShaderProgram* normalModelShader = new ShaderProgram(normalModelVertex, phongFragment);
+	ShaderProgram* normalNoneShader = new ShaderProgram(normalNoneVertex, phongFragment);
 
-	shaders.phongNoCheck = new ShaderProgram(lightVertex, phongNoCheckFragment);
+	ShaderProgram* phongNoCheckShader = new ShaderProgram(lightVertex, phongNoCheckFragment);
 
-	shaders.texture = new ShaderProgram(textureVertex, textureFragment);
-}
+	ShaderProgram* textureShader = new ShaderProgram(textureVertex, textureFragment);
+	ShaderProgram* texturePhongShader = new ShaderProgram(texturePhongVertex, texturePhongFragment);
+	ShaderProgram* skyboxShader = new ShaderProgram(skyboxVertex, skyboxFragment);
 
-void Application::createModels()
-{
-	int texWidth, texHeight, channels;
-	GLuint tex;
-	stbi_set_flip_vertically_on_load(true);
-	unsigned char* data = stbi_load("Textures/wood.jpg", &texWidth, &texHeight, &channels, 4);
+	Texture* grassTexture = new Texture("Textures/grass.png", 0);
+	Texture* shrekTexture = new Texture("Textures/shrek.png", 1);
+	Texture* fionaTexture = new Texture("Textures/fiona.png", 2);
+	Texture* toiletTexture = new Texture("Textures/toiled.jpg", 3);
+	Texture* doorTexture = new Texture("Textures/T_door_basecolor.png", 4);
+	Texture* whiteboardTexture = new Texture("Textures/T_Whiteboard_BaseColor.png", 5);
+	CubeMap* skyboxCubeMap = new CubeMap({ "Textures/posx.jpg", "Textures/negx.jpg", "Textures/posy.jpg",
+		"Textures/negy.jpg", "Textures/posz.jpg", "Textures/negz.jpg" }, 6);
+	Texture* eb408Texture = new Texture("Textures/T_EB408.png", 7);
 
-	glActiveTexture(GL_TEXTURE0);
-	glGenTextures(1, &tex);
-	glBindTexture(GL_TEXTURE_2D, tex);
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texWidth, texHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
-	glGenerateMipmap(GL_TEXTURE_2D);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	Model* treeModel = new Model(tree, sizeof(tree));
+	Model* bushesModel = new Model(bushes, sizeof(bushes));
+	Model* loginModel = new Model(login, sizeof(login));
+	Model* plainModel = new Model(plain, sizeof(plain), { 3, 3, 2 });
+	Model* moonModel = new Model(moon, sizeof(moon), { 3, 3, 3 });
+	Model* sunModel = new Model(sun, sizeof(sun), { 3, 3, 3 });
+	Model* earthModel = new Model(earth, sizeof(earth), { 3, 3, 3 });
+	Model* clockModel = new Model(clockVertices, sizeof(clockVertices), { 3, 3, 3 });
+	Model* sphereModel = new Model(sphere, sizeof(sphere));
+	Model* spaceStationModel = new Model(spaceStation, sizeof(spaceStation), { 3, 3, 3 });
+	Model* spaceProbeModel = new Model(spaceProbe, sizeof(spaceProbe), { 3, 3, 3 });
+	Model* astronautModel = new Model(astronaut, sizeof(astronaut), { 3, 3, 3 });
+	Model* shrekModel = new Model(shrek, sizeof(shrek), { 3, 3, 2 });
+	Model* fionaModel = new Model(fiona, sizeof(fiona), { 3, 3, 2 });
+	Model* toiletModel = new Model(toilet, sizeof(toilet), { 3, 3, 2 });
+	Model* doorModel = new Model(door, sizeof(door), { 3, 3, 2 });
+	Model* whiteboardModel = new Model(whiteboard, sizeof(whiteboard), { 3, 3, 2 });
+	Model* skyboxModel = new Model(skybox, sizeof(skybox), { 3, 3, 2 });
+	Model* eb408Model = new Model(eb408, sizeof(eb408), { 3, 3, 2 });
+	Model* terrainModel = new Model(terrain, sizeof(terrain), { 3, 3, 2 });
 
-	stbi_image_free(data);
-
-	Models models;
-	models.triangle = new Model(triangle, sizeof(triangle));
-	models.tree = new Model(tree, sizeof(tree));
-	models.bushes = new Model(bushes, sizeof(bushes));
-	models.login = new Model(login, sizeof(login));
-	models.plain = new Model(plain, sizeof(plain), { 3, 3, 2 });
-	models.moon = new Model(moon, sizeof(moon), { 3, 3, 3 });
-	models.sun = new Model(sun, sizeof(sun), { 3, 3, 3 });
-	models.earth = new Model(earth, sizeof(earth), { 3, 3, 3 });
-	models.clock = new Model(clockModel, sizeof(clockModel), { 3, 3, 3 });
-	models.sphere = new Model(sphere, sizeof(sphere));
-	models.spaceStation = new Model(spaceStation, sizeof(spaceStation), { 3, 3, 3 });
-	models.spaceProbe = new Model(spaceProbe, sizeof(spaceProbe), { 3, 3, 3 });
-	models.astronaut = new Model(astronaut, sizeof(astronaut), { 3, 3, 3 });
-	models.plainTexture = new Model(plain, sizeof(plain), { 3, 3, 2 });
-
-	scenes.push_back(new TriangleScene(models.triangle, models.login, shaders.basic, shaders.login));
-	scenes.push_back(new ForestScene(models.tree, models.bushes, models.plain, models.clock, models.moon, models.login, models.sphere,
-		shaders.tree, shaders.bush, shaders.ground, shaders.clock, shaders.basic, shaders.login, shaders.lightSource));
-	scenes.push_back(new SolarSystemScene(models.sun, models.earth, models.moon, models.spaceStation, models.spaceProbe, models.astronaut, models.login,
-		shaders.sun, shaders.planetPhong, shaders.planetBlinn, shaders.login));
-	scenes.push_back(new BallsScene(models.sphere, models.login, shaders.constant, shaders.lambert, shaders.phong, shaders.blinn, shaders.login));
-	scenes.push_back(new LoginScene(models.login, shaders.login));
-	scenes.push_back(new NormalsScene(models.sphere, models.login, shaders.normalNone, shaders.normalModel, shaders.phong, shaders.login));
-	scenes.push_back(new BacklightScene(models.sphere, models.login, shaders.phongNoCheck, shaders.login));
-	scenes.push_back(new TextureScene(models.plainTexture, shaders.texture));
+	scenes.push_back(new ForestScene(treeModel, bushesModel, plainModel, moonModel, loginModel, sphereModel,
+		treeShader, bushShader, groundShader, basicShader, orangeShader, loginShader, lightSourceShader, grassTexture));
+	scenes.push_back(new SolarSystemScene(sunModel, earthModel, moonModel, spaceStationModel, spaceProbeModel, astronautModel, loginModel,
+		sunShader, planetPhongShader, planetBlinnShader, loginShader));
+	scenes.push_back(new BallsScene(sphereModel, loginModel, constantShader, lambertShader, phongShader, blinnShader, loginShader));
+	scenes.push_back(new LoginScene(loginModel, loginShader));
+	scenes.push_back(new NormalsScene(sphereModel, loginModel, normalNoneShader, normalModelShader, phongShader, loginShader));
+	scenes.push_back(new BacklightScene(sphereModel, loginModel, phongNoCheckShader, loginShader));
+	scenes.push_back(new TerrainScene(terrainModel, treeModel, skyboxModel, loginModel, clockModel,
+		texturePhongShader, treeShader, skyboxShader, loginShader, clockShader, grassTexture, skyboxCubeMap));
+	scenes.push_back(new ShrekScene(shrekModel, fionaModel, toiletModel, skyboxModel, loginModel,
+		textureShader, skyboxShader, loginShader,
+		shrekTexture, fionaTexture, toiletTexture, skyboxCubeMap));
+	scenes.push_back(new ClassScene(eb408Model, doorModel, whiteboardModel, shrekModel, skyboxModel, loginModel,
+		texturePhongShader, skyboxShader, loginShader,
+		eb408Texture, doorTexture, whiteboardTexture, shrekTexture, skyboxCubeMap));
 
 	int width, height;
 	glfwGetFramebufferSize(window, &width, &height);
-	controller->resize(width, height);
-	controller->setActiveScene(0);
+	resize(width, height);
+	setActiveScene(0);
 }
 
 void Application::run()
@@ -207,9 +399,10 @@ void Application::run()
 		float deltaTime = (float)(currentTime - lastTime);
 		lastTime = currentTime;
 
-		controller->update(deltaTime);
+		update(deltaTime);
 
-		Scene& scene = controller->getActiveScene();
+		Scene& scene = getActiveScene();
+		scene.update();
 
 		std::time_t now = std::time(nullptr);
 		std::tm local;
@@ -220,13 +413,13 @@ void Application::run()
 		glm::mat4 minuteRotation = glm::rotate(glm::mat4(1.0f), secondsOfDay / 3600.0f * -glm::two_pi<float>(), glm::vec3(0.0f, 0.0f, 1.0f));
 		glm::mat4 secondRotation = glm::rotate(glm::mat4(1.0f), secondsOfDay / 60.0f * -glm::two_pi<float>(), glm::vec3(0.0f, 0.0f, 1.0f));
 
-		shaders.clock->setShaderProgram();
-		shaders.clock->setUniform("hourRotation", hourRotation);
-		shaders.clock->setUniform("minuteRotation", minuteRotation);
-		shaders.clock->setUniform("secondRotation", secondRotation);
-		shaders.clock->resetShaderProgram();
+		clockShader->setShaderProgram();
+		clockShader->setUniform("hourRotation", hourRotation);
+		clockShader->setUniform("minuteRotation", minuteRotation);
+		clockShader->setUniform("secondRotation", secondRotation);
+		clockShader->resetShaderProgram();
 
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
 		scene.draw();
 

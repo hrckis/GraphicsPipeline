@@ -16,6 +16,6 @@ void main(void)
 	vec4 pos = modelMatrix * vec4(position, 1.0);
 	gl_Position = projectionMatrix * viewMatrix * pos;
 	worldPos = pos.xyz / pos.w;
-	worldNorm = normalize(mat3(modelMatrix) * normal);
+	worldNorm = mat3(modelMatrix) * normal;
 	objectColor = vec3(0.385, 0.647, 0.812);
 }

@@ -13,6 +13,12 @@
 #include <glm/ext/matrix_transform.hpp>
 #include <glm/ext/matrix_clip_space.hpp>
 
+void Camera::notifyObservers() const
+{
+	for (Observer* observer : observers)
+		observer->update(*this);
+}
+
 glm::mat4 Camera::getViewMatrix() const
 {
 	return glm::lookAt(eye, eye + getTarget(), up);

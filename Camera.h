@@ -11,7 +11,7 @@
 
 #include "Observer/Subject.h"
 
-class Camera : public Subject<Camera>
+class Camera : public Subject
 {
 public:
 	glm::mat4 getViewMatrix() const;
@@ -25,6 +25,9 @@ public:
 
 	void setAspectRatio(float aspectRatio);
 	glm::vec3 getPosition() const;
+	glm::vec3 getTarget() const;
+
+	void notifyObservers() const override;
 
 private:
 	glm::vec3 eye = glm::vec3(0.0f);
@@ -37,6 +40,4 @@ private:
 	float aspectRatio = 4.0f / 3.0f;
 	float zNear = 0.1f;
 	float zFar = 100.0f;
-
-	glm::vec3 getTarget() const;
 };

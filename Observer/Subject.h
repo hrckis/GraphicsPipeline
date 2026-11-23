@@ -5,32 +5,19 @@
  */
 
 #pragma once
-#include <algorithm>
 #include <vector>
+
 #include "Observer/Observer.h"
 
-template <typename T>
 class Subject
 {
 public:
 	virtual ~Subject() = default;
 
-	void attach(Observer<T>* observer)
-	{
-		observers.push_back(observer);
-	}
+	void attach(Observer* observer);
+	void detach(Observer* observer);
+	virtual void notifyObservers() const = 0;
 
-	void detach(Observer<T>* observer)
-	{
-		observers.erase(std::remove(observers.begin(), observers.end(), observer), observers.end());
-	}
-
-	void notifyObservers() const
-	{
-		for (Observer<T>* observer : observers)
-			observer->update(static_cast<const T&>(*this));
-	}
-
-private:
-	std::vector<Observer<T>*> observers;
+protected:
+	std::vector<Observer*> observers;
 };

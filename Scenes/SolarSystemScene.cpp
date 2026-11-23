@@ -11,6 +11,7 @@
 #include "Transformations/Rotation.h"
 #include "Transformations/DynamicRotation.h"
 #include "Transformations/Scale.h"
+#include "Lights/Light.h"
 #include <glm/trigonometric.hpp>
 
 SolarSystemScene::SolarSystemScene(const Model* sunModel, const Model* earthModel, const Model* moonModel,
@@ -24,6 +25,8 @@ SolarSystemScene::SolarSystemScene(const Model* sunModel, const Model* earthMode
 
 	getCamera().setPosition(glm::vec3(0.0f, 0.8f, 1.4f));
 	getCamera().rotate(0.5f, 0.0f);
+
+	addLight(new Light(LightType::Point));
 
 	TransformationComposite* sunTransformation = new TransformationComposite();
 	sunTransformation->addTransformation(new DynamicRotation(0.2f, glm::vec3(0.0f, 1.0f, 0.0f)));

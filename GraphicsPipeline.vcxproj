@@ -150,10 +150,13 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Application.cpp" />
+    <ClCompile Include="Observer\Subject.cpp" />
     <ClCompile Include="Camera.cpp" />
-    <ClCompile Include="Light.cpp" />
+    <ClCompile Include="Lights\Light.cpp" />
+    <ClCompile Include="Texture.cpp" />
+    <ClCompile Include="CubeMap.cpp" />
+    <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="glad.cpp" />
-    <ClCompile Include="Controller.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="DrawableObject.cpp" />
     <ClCompile Include="Model.cpp" />
@@ -164,18 +167,22 @@
     <ClCompile Include="Scenes\LoginScene.cpp" />
     <ClCompile Include="Scenes\NormalsScene.cpp" />
     <ClCompile Include="Scenes\BacklightScene.cpp" />
-    <ClCompile Include="Scenes\TextureScene.cpp" />
+    <ClCompile Include="Scenes\TerrainScene.cpp" />
+    <ClCompile Include="Scenes\ClassScene.cpp" />
+    <ClCompile Include="Scenes\ShrekScene.cpp" />
     <ClCompile Include="Scenes\Scene.cpp" />
     <ClCompile Include="Scenes\SolarSystemScene.cpp" />
-    <ClCompile Include="Scenes\TriangleScene.cpp" />
     <ClCompile Include="stb_image.cpp" />
-    <ClCompile Include="Transformations\DynamicRotation.cpp" />
+    <ClCompile Include="Transformations\LineMovement.cpp" />
+    <ClCompile Include="Transformations\RandomMovement.cpp" />    <ClCompile Include="Transformations\DynamicRotation.cpp" />
     <ClCompile Include="Transformations\Rotation.cpp" />
     <ClCompile Include="Transformations\Scale.cpp" />
     <ClCompile Include="Transformations\TransformationComposite.cpp" />
     <ClCompile Include="Transformations\Translation.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Shaders\texturePhong.vert" />
+    <None Include="Shaders\texturePhong.frag" />
     <None Include="Shaders\basic.frag" />
     <None Include="Shaders\blinn.frag" />
     <None Include="Shaders\bush.vert" />
@@ -193,17 +200,29 @@
     <None Include="Shaders\phongNoCheck.frag" />
     <None Include="Shaders\texture.frag" />
     <None Include="Shaders\texture.vert" />
+    <None Include="Shaders\skybox.vert" />
+    <None Include="Shaders\skybox.frag" />
     <None Include="Shaders\transform.vert" />
     <None Include="Shaders\tree.vert" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Application.h" />
     <ClInclude Include="Camera.h" />
-    <ClInclude Include="Light.h" />
-    <ClInclude Include="Controller.h" />
+    <ClInclude Include="Lights\Light.h" />
+    <ClInclude Include="Texture.h" />
+    <ClInclude Include="CubeMap.h" />
+    <ClInclude Include="Skybox.h" />
     <ClInclude Include="Observer\Observer.h" />
     <ClInclude Include="Observer\Subject.h" />
     <ClInclude Include="Models\bushes.h" />
+    <ClInclude Include="Models\whiteboard.h" />
+    <ClInclude Include="Models\toilet.h" />
+    <ClInclude Include="Models\skybox.h" />
+    <ClInclude Include="Models\shrek.h" />
+    <ClInclude Include="Models\fiona.h" />
+    <ClInclude Include="Models\eb408.h" />
+    <ClInclude Include="Models\terrain.h" />
+    <ClInclude Include="Models\door.h" />
     <ClInclude Include="Models\clock.h" />
     <ClInclude Include="Models\earth.h" />
     <ClInclude Include="Models\login.h" />
@@ -215,21 +234,22 @@
     <ClInclude Include="Models\sphere.h" />
     <ClInclude Include="Models\sun.h" />
     <ClInclude Include="Models\tree.h" />
-    <ClInclude Include="Models\triangle.h" />
     <ClInclude Include="DrawableObject.h" />
     <ClInclude Include="Model.h" />
     <ClInclude Include="Scenes\BallsScene.h" />
     <ClInclude Include="Scenes\NormalsScene.h" />
     <ClInclude Include="Scenes\BacklightScene.h" />
-    <ClInclude Include="Scenes\TextureScene.h" />
+    <ClInclude Include="Scenes\TerrainScene.h" />
+    <ClInclude Include="Scenes\ClassScene.h" />
+    <ClInclude Include="Scenes\ShrekScene.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShaderProgram.h" />
     <ClInclude Include="Scenes\ForestScene.h" />
     <ClInclude Include="Scenes\LoginScene.h" />
     <ClInclude Include="Scenes\Scene.h" />
     <ClInclude Include="Scenes\SolarSystemScene.h" />
-    <ClInclude Include="Scenes\TriangleScene.h" />
-    <ClInclude Include="Transformations\DynamicRotation.h" />
+    <ClInclude Include="Transformations\LineMovement.h" />
+    <ClInclude Include="Transformations\RandomMovement.h" />    <ClInclude Include="Transformations\DynamicRotation.h" />
     <ClInclude Include="Transformations\Rotation.h" />
     <ClInclude Include="Transformations\Scale.h" />
     <ClInclude Include="Transformations\Transformation.h" />
