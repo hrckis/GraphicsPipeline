@@ -14,5 +14,5 @@ class SolarSystemScene : public Scene {
 public:
 	SolarSystemScene(const Model* sunModel, const Model* earthModel, const Model* moonModel,
 		const Model* spaceStationModel, const Model* spaceProbeModel, const Model* astronautModel, const Model* loginModel,
-		ShaderProgram* sunShader, ShaderProgram* phongShader, ShaderProgram* blinnShader, ShaderProgram* loginShader);
+		ShaderProgram* sunShader, ShaderProgram* planetPhongShader, ShaderProgram* planetBlinnShader, ShaderProgram* loginShader);
 };

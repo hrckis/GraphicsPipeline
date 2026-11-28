@@ -60,6 +60,9 @@
     <ClCompile Include="Transformations\LineMovement.cpp">
       <Filter>Transformations</Filter>
     </ClCompile>
+    <ClCompile Include="Transformations\BezierMovement.cpp">
+      <Filter>Transformations</Filter>
+    </ClCompile>
     <ClCompile Include="Transformations\RandomMovement.cpp">
       <Filter>Transformations</Filter>
     </ClCompile>    <ClCompile Include="Transformations\DynamicRotation.cpp">
@@ -80,7 +83,7 @@
     <ClCompile Include="Scenes\ForestScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Scenes\LoginScene.cpp">
+    <ClCompile Include="Scenes\TriangleScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
     <ClCompile Include="Scenes\SolarSystemScene.cpp">
@@ -119,7 +122,7 @@
     <ClCompile Include="Scenes\ClassScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Scenes\ShrekScene.cpp">
+    <ClCompile Include="Scenes\BezierScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
     <ClCompile Include="stb_image.cpp">
@@ -127,52 +130,52 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Shaders\texturePhong.vert">
+    <None Include="Shaders\litTexture.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\texturePhong.frag">
+    <None Include="Shaders\phongTexture.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\basic.frag">
+    <None Include="Shaders\vertexColor.frag">
       <Filter>Shaders</Filter>
     </None>
     <None Include="Shaders\clock.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\normal.frag">
+    <None Include="Shaders\vertexColorAbs.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\transform.vert">
+    <None Include="Shaders\vertexColor.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\tree.vert">
+    <None Include="Shaders\litTree.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\bush.vert">
+    <None Include="Shaders\litGrassInstanced.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\ground.vert">
+    <None Include="Shaders\litTextureTiled.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\lightSource.frag">
+    <None Include="Shaders\uniformColor.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\light.vert">
+    <None Include="Shaders\lit.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\lightColor.vert">
+    <None Include="Shaders\litVertexColor.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\normalModel.vert">
+    <None Include="Shaders\normalMat3.vert">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\normalNone.vert">
+    <None Include="Shaders\normalNoTransform.vert">
       <Filter>Shaders</Filter>
     </None>
     <None Include="Shaders\phongNoCheck.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\constant.frag">
+    <None Include="Shaders\objectColor.frag">
       <Filter>Shaders</Filter>
     </None>
     <None Include="Shaders\lambert.frag">
@@ -184,16 +187,10 @@
     <None Include="Shaders\blinn.frag">
       <Filter>Shaders</Filter>
     </None>
-    <None Include="Shaders\texture.vert">
-      <Filter>Shaders</Filter>
-    </None>
     <None Include="Shaders\skybox.vert">
       <Filter>Shaders</Filter>
     </None>
     <None Include="Shaders\skybox.frag">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="Shaders\texture.frag">
       <Filter>Shaders</Filter>
     </None>
   </ItemGroup>
@@ -207,16 +204,19 @@
     <ClInclude Include="Models\whiteboard.h">
       <Filter>Models</Filter>
     </ClInclude>
-    <ClInclude Include="Models\toilet.h">
+    <ClInclude Include="Models\car.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\wall.h">
+      <Filter>Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Models\triangle.h">
       <Filter>Models</Filter>
     </ClInclude>
     <ClInclude Include="Models\skybox.h">
       <Filter>Models</Filter>
     </ClInclude>
     <ClInclude Include="Models\shrek.h">
-      <Filter>Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Models\fiona.h">
       <Filter>Models</Filter>
     </ClInclude>
     <ClInclude Include="Models\eb408.h">
@@ -258,6 +258,9 @@
     <ClInclude Include="Transformations\LineMovement.h">
       <Filter>Transformations</Filter>
     </ClInclude>
+    <ClInclude Include="Transformations\BezierMovement.h">
+      <Filter>Transformations</Filter>
+    </ClInclude>
     <ClInclude Include="Transformations\RandomMovement.h">
       <Filter>Transformations</Filter>
     </ClInclude>    <ClInclude Include="Transformations\DynamicRotation.h">
@@ -281,7 +284,7 @@
     <ClInclude Include="Scenes\ForestScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Scenes\LoginScene.h">
+    <ClInclude Include="Scenes\TriangleScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Models\earth.h">
@@ -344,7 +347,7 @@
     <ClInclude Include="Scenes\ClassScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Scenes\ShrekScene.h">
+    <ClInclude Include="Scenes\BezierScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
   </ItemGroup>

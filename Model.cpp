@@ -38,10 +38,31 @@ Model::~Model()
 {
 	glDeleteVertexArrays(1, &VAO);
 	glDeleteBuffers(1, &VBO);
+	glDeleteBuffers(1, &instanceVBO);
+}
+
+void Model::setInstances(const std::vector<glm::mat4>& matrices)
+{
+	instanceCount = (GLsizei)matrices.size();
+
+	glGenBuffers(1, &instanceVBO);
+	glBindVertexArray(VAO);
+	glBindBuffer(GL_ARRAY_BUFFER, instanceVBO);
+	glBufferData(GL_ARRAY_BUFFER, matrices.size() * sizeof(glm::mat4), matrices.data(), GL_STATIC_DRAW);
+
+	for (GLuint i = 0; i < 4; i++)
+	{
+		glEnableVertexAttribArray(3 + i);
+		glVertexAttribPointer(3 + i, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), (GLvoid*)(i * sizeof(glm::vec4)));
+		glVertexAttribDivisor(3 + i, 1);
+	}
 }
 
 void Model::draw() const
 {
 	glBindVertexArray(VAO);
-	glDrawArrays(GL_TRIANGLES, 0, count);
+	if (instanceCount > 0)
+		glDrawArraysInstanced(GL_TRIANGLES, 0, count, instanceCount);
+	else
+		glDrawArrays(GL_TRIANGLES, 0, count);
 }

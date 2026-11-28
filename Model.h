@@ -9,6 +9,7 @@
 #include <glad/gl.h>
 #include <cstddef>
 #include <vector>
+#include <glm/mat4x4.hpp>
 
 class Model
 {
@@ -19,10 +20,13 @@ public:
 	Model(const Model&) = delete;
 	Model& operator=(const Model&) = delete;
 
+	void setInstances(const std::vector<glm::mat4>& matrices);
 	void draw() const;
 
 private:
 	GLuint VBO;
 	GLuint VAO;
 	GLsizei count;
+	GLuint instanceVBO = 0;
+	GLsizei instanceCount = 0;
 };

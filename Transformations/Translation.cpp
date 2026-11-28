@@ -15,3 +15,8 @@ glm::mat4 Translation::getMatrix() const
 {
 	return glm::translate(glm::mat4(1.0f), offset);
 }
+
+void Translation::setOffset(const glm::vec3& offset)
+{
+	this->offset = offset;
+}

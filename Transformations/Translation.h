@@ -13,6 +13,7 @@ class Translation : public Transformation
 public:
 	Translation(const glm::vec3& offset);
 	glm::mat4 getMatrix() const override;
+	void setOffset(const glm::vec3& offset);
 private:
 	glm::vec3 offset;
 };

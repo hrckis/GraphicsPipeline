@@ -25,21 +25,22 @@
 #include "Models/spaceProbe.h"
 #include "Models/spaceAstronaut.h"
 #include "Models/shrek.h"
-#include "Models/fiona.h"
-#include "Models/toilet.h"
+#include "Models/car.h"
+#include "Models/wall.h"
 #include "Models/door.h"
 #include "Models/whiteboard.h"
 #include "Models/skybox.h"
 #include "Models/eb408.h"
 #include "Models/terrain.h"
+#include "Models/triangle.h"
 #include "Scenes/ForestScene.h"
-#include "Scenes/LoginScene.h"
+#include "Scenes/TriangleScene.h"
 #include "Scenes/SolarSystemScene.h"
 #include "Scenes/BallsScene.h"
 #include "Scenes/NormalsScene.h"
 #include "Scenes/BacklightScene.h"
 #include "Scenes/TerrainScene.h"
-#include "Scenes/ShrekScene.h"
+#include "Scenes/BezierScene.h"
 #include "Scenes/ClassScene.h"
 #include "Shader.h"
 #include "ShaderProgram.h"
@@ -278,67 +279,65 @@ void Application::initialization()
 
 void Application::createScenes()
 {
-	Shader transformVertex(GL_VERTEX_SHADER, "Shaders/transform.vert");
-	Shader treeVertex(GL_VERTEX_SHADER, "Shaders/tree.vert");
-	Shader bushVertex(GL_VERTEX_SHADER, "Shaders/bush.vert");
-	Shader groundVertex(GL_VERTEX_SHADER, "Shaders/ground.vert");
+	Shader vertexColorVertex(GL_VERTEX_SHADER, "Shaders/vertexColor.vert");
+	Shader litTreeVertex(GL_VERTEX_SHADER, "Shaders/litTree.vert");
+	Shader litGrassInstancedVertex(GL_VERTEX_SHADER, "Shaders/litGrassInstanced.vert");
+	Shader litTextureTiledVertex(GL_VERTEX_SHADER, "Shaders/litTextureTiled.vert");
 	Shader clockVertex(GL_VERTEX_SHADER, "Shaders/clock.vert");
-	Shader lightVertex(GL_VERTEX_SHADER, "Shaders/light.vert");
-	Shader lightColorVertex(GL_VERTEX_SHADER, "Shaders/lightColor.vert");
-	Shader normalModelVertex(GL_VERTEX_SHADER, "Shaders/normalModel.vert");
-	Shader normalNoneVertex(GL_VERTEX_SHADER, "Shaders/normalNone.vert");
-	Shader basicFragment(GL_FRAGMENT_SHADER, "Shaders/basic.frag");
-	Shader normalFragment(GL_FRAGMENT_SHADER, "Shaders/normal.frag");
-	Shader constantFragment(GL_FRAGMENT_SHADER, "Shaders/constant.frag");
+	Shader litVertex(GL_VERTEX_SHADER, "Shaders/lit.vert");
+	Shader litVertexColorVertex(GL_VERTEX_SHADER, "Shaders/litVertexColor.vert");
+	Shader normalMat3Vertex(GL_VERTEX_SHADER, "Shaders/normalMat3.vert");
+	Shader normalNoTransformVertex(GL_VERTEX_SHADER, "Shaders/normalNoTransform.vert");
+	Shader vertexColorFragment(GL_FRAGMENT_SHADER, "Shaders/vertexColor.frag");
+	Shader vertexColorAbsFragment(GL_FRAGMENT_SHADER, "Shaders/vertexColorAbs.frag");
+	Shader objectColorFragment(GL_FRAGMENT_SHADER, "Shaders/objectColor.frag");
 	Shader lambertFragment(GL_FRAGMENT_SHADER, "Shaders/lambert.frag");
 	Shader phongFragment(GL_FRAGMENT_SHADER, "Shaders/phong.frag");
 	Shader blinnFragment(GL_FRAGMENT_SHADER, "Shaders/blinn.frag");
-	Shader lightSourceFragment(GL_FRAGMENT_SHADER, "Shaders/lightSource.frag");
+	Shader uniformColorFragment(GL_FRAGMENT_SHADER, "Shaders/uniformColor.frag");
 	Shader phongNoCheckFragment(GL_FRAGMENT_SHADER, "Shaders/phongNoCheck.frag");
-	Shader textureVertex(GL_VERTEX_SHADER, "Shaders/texture.vert");
-	Shader textureFragment(GL_FRAGMENT_SHADER, "Shaders/texture.frag");
-	Shader texturePhongVertex(GL_VERTEX_SHADER, "Shaders/texturePhong.vert");
-	Shader texturePhongFragment(GL_FRAGMENT_SHADER, "Shaders/texturePhong.frag");
+	Shader litTextureVertex(GL_VERTEX_SHADER, "Shaders/litTexture.vert");
+	Shader phongTextureFragment(GL_FRAGMENT_SHADER, "Shaders/phongTexture.frag");
 	Shader skyboxVertex(GL_VERTEX_SHADER, "Shaders/skybox.vert");
 	Shader skyboxFragment(GL_FRAGMENT_SHADER, "Shaders/skybox.frag");
 
-	ShaderProgram* basicShader = new ShaderProgram(transformVertex, basicFragment);
-	ShaderProgram* loginShader = new ShaderProgram(transformVertex, normalFragment);
-	ShaderProgram* lightSourceShader = new ShaderProgram(transformVertex, lightSourceFragment);
-	ShaderProgram* orangeShader = new ShaderProgram(transformVertex, lightSourceFragment);
-	orangeShader->setShaderProgram();
-	orangeShader->setUniform("color", glm::vec3(1.0f, 0.5f, 0.1f));
-	orangeShader->resetShaderProgram();
-	ShaderProgram* groundShader = new ShaderProgram(groundVertex, texturePhongFragment);
+	ShaderProgram* moonShader = new ShaderProgram(vertexColorVertex, vertexColorFragment);
+	ShaderProgram* loginShader = new ShaderProgram(vertexColorVertex, vertexColorAbsFragment);
+	ShaderProgram* triangleShader = new ShaderProgram(vertexColorVertex, vertexColorFragment);
+	ShaderProgram* fireflyShader = new ShaderProgram(vertexColorVertex, uniformColorFragment);
+	ShaderProgram* orangeBallShader = new ShaderProgram(vertexColorVertex, uniformColorFragment);
+	orangeBallShader->setShaderProgram();
+	orangeBallShader->setUniform("color", glm::vec3(1.0f, 0.5f, 0.1f));
+	orangeBallShader->resetShaderProgram();
+	ShaderProgram* groundShader = new ShaderProgram(litTextureTiledVertex, phongTextureFragment);
 	groundShader->setShaderProgram();
 	groundShader->setUniform("specularStrength", 0.1f);
 	groundShader->resetShaderProgram();
-	ShaderProgram* treeShader = new ShaderProgram(treeVertex, phongFragment);
-	ShaderProgram* bushShader = new ShaderProgram(bushVertex, phongFragment);
+	ShaderProgram* treeShader = new ShaderProgram(litTreeVertex, phongFragment);
+	ShaderProgram* grassShader = new ShaderProgram(litGrassInstancedVertex, phongFragment);
 	clockShader = new ShaderProgram(clockVertex, phongFragment);
 
-	ShaderProgram* constantShader = new ShaderProgram(lightVertex, constantFragment);
-	ShaderProgram* lambertShader = new ShaderProgram(lightVertex, lambertFragment);
-	ShaderProgram* phongShader = new ShaderProgram(lightVertex, phongFragment);
-	ShaderProgram* blinnShader = new ShaderProgram(lightVertex, blinnFragment);
+	ShaderProgram* constantShader = new ShaderProgram(litVertex, objectColorFragment);
+	ShaderProgram* lambertShader = new ShaderProgram(litVertex, lambertFragment);
+	ShaderProgram* phongShader = new ShaderProgram(litVertex, phongFragment);
+	ShaderProgram* blinnShader = new ShaderProgram(litVertex, blinnFragment);
 
-	ShaderProgram* sunShader = new ShaderProgram(lightColorVertex, constantFragment);
-	ShaderProgram* planetPhongShader = new ShaderProgram(lightColorVertex, phongFragment);
-	ShaderProgram* planetBlinnShader = new ShaderProgram(lightColorVertex, blinnFragment);
+	ShaderProgram* sunShader = new ShaderProgram(litVertexColorVertex, objectColorFragment);
+	ShaderProgram* planetPhongShader = new ShaderProgram(litVertexColorVertex, phongFragment);
+	ShaderProgram* planetBlinnShader = new ShaderProgram(litVertexColorVertex, blinnFragment);
 
-	ShaderProgram* normalModelShader = new ShaderProgram(normalModelVertex, phongFragment);
-	ShaderProgram* normalNoneShader = new ShaderProgram(normalNoneVertex, phongFragment);
+	ShaderProgram* normalModelShader = new ShaderProgram(normalMat3Vertex, phongFragment);
+	ShaderProgram* normalNoneShader = new ShaderProgram(normalNoTransformVertex, phongFragment);
 
-	ShaderProgram* phongNoCheckShader = new ShaderProgram(lightVertex, phongNoCheckFragment);
+	ShaderProgram* phongNoCheckShader = new ShaderProgram(litVertex, phongNoCheckFragment);
 
-	ShaderProgram* textureShader = new ShaderProgram(textureVertex, textureFragment);
-	ShaderProgram* texturePhongShader = new ShaderProgram(texturePhongVertex, texturePhongFragment);
+	ShaderProgram* textureLitShader = new ShaderProgram(litTextureVertex, phongTextureFragment);
 	ShaderProgram* skyboxShader = new ShaderProgram(skyboxVertex, skyboxFragment);
 
 	Texture* grassTexture = new Texture("Textures/grass.png", 0);
 	Texture* shrekTexture = new Texture("Textures/shrek.png", 1);
-	Texture* fionaTexture = new Texture("Textures/fiona.png", 2);
-	Texture* toiletTexture = new Texture("Textures/toiled.jpg", 3);
+	Texture* carTexture = new Texture("Textures/car.png", 2);
+	Texture* wallTexture = new Texture("Textures/wall.png", 3);
 	Texture* doorTexture = new Texture("Textures/T_door_basecolor.png", 4);
 	Texture* whiteboardTexture = new Texture("Textures/T_Whiteboard_BaseColor.png", 5);
 	CubeMap* skyboxCubeMap = new CubeMap({ "Textures/posx.jpg", "Textures/negx.jpg", "Textures/posy.jpg",
@@ -346,8 +345,9 @@ void Application::createScenes()
 	Texture* eb408Texture = new Texture("Textures/T_EB408.png", 7);
 
 	Model* treeModel = new Model(tree, sizeof(tree));
-	Model* bushesModel = new Model(bushes, sizeof(bushes));
+	Model* forestBushesModel = new Model(bushes, sizeof(bushes));
 	Model* loginModel = new Model(login, sizeof(login));
+	Model* triangleModel = new Model(triangle, sizeof(triangle));
 	Model* plainModel = new Model(plain, sizeof(plain), { 3, 3, 2 });
 	Model* moonModel = new Model(moon, sizeof(moon), { 3, 3, 3 });
 	Model* sunModel = new Model(sun, sizeof(sun), { 3, 3, 3 });
@@ -358,29 +358,29 @@ void Application::createScenes()
 	Model* spaceProbeModel = new Model(spaceProbe, sizeof(spaceProbe), { 3, 3, 3 });
 	Model* astronautModel = new Model(astronaut, sizeof(astronaut), { 3, 3, 3 });
 	Model* shrekModel = new Model(shrek, sizeof(shrek), { 3, 3, 2 });
-	Model* fionaModel = new Model(fiona, sizeof(fiona), { 3, 3, 2 });
-	Model* toiletModel = new Model(toilet, sizeof(toilet), { 3, 3, 2 });
+	Model* carModel = new Model(car, sizeof(car), { 3, 3, 2 });
+	Model* wallModel = new Model(wall, sizeof(wall), { 3, 3, 2 });
 	Model* doorModel = new Model(door, sizeof(door), { 3, 3, 2 });
 	Model* whiteboardModel = new Model(whiteboard, sizeof(whiteboard), { 3, 3, 2 });
 	Model* skyboxModel = new Model(skybox, sizeof(skybox), { 3, 3, 2 });
 	Model* eb408Model = new Model(eb408, sizeof(eb408), { 3, 3, 2 });
 	Model* terrainModel = new Model(terrain, sizeof(terrain), { 3, 3, 2 });
 
-	scenes.push_back(new ForestScene(treeModel, bushesModel, plainModel, moonModel, loginModel, sphereModel,
-		treeShader, bushShader, groundShader, basicShader, orangeShader, loginShader, lightSourceShader, grassTexture));
+	scenes.push_back(new ForestScene(treeModel, forestBushesModel, plainModel, moonModel, loginModel, sphereModel,
+		treeShader, grassShader, groundShader, moonShader, orangeBallShader, loginShader, fireflyShader, grassTexture));
 	scenes.push_back(new SolarSystemScene(sunModel, earthModel, moonModel, spaceStationModel, spaceProbeModel, astronautModel, loginModel,
 		sunShader, planetPhongShader, planetBlinnShader, loginShader));
 	scenes.push_back(new BallsScene(sphereModel, loginModel, constantShader, lambertShader, phongShader, blinnShader, loginShader));
-	scenes.push_back(new LoginScene(loginModel, loginShader));
+	scenes.push_back(new TriangleScene(triangleModel, loginModel, triangleShader, loginShader));
 	scenes.push_back(new NormalsScene(sphereModel, loginModel, normalNoneShader, normalModelShader, phongShader, loginShader));
 	scenes.push_back(new BacklightScene(sphereModel, loginModel, phongNoCheckShader, loginShader));
-	scenes.push_back(new TerrainScene(terrainModel, treeModel, skyboxModel, loginModel, clockModel,
-		texturePhongShader, treeShader, skyboxShader, loginShader, clockShader, grassTexture, skyboxCubeMap));
-	scenes.push_back(new ShrekScene(shrekModel, fionaModel, toiletModel, skyboxModel, loginModel,
-		textureShader, skyboxShader, loginShader,
-		shrekTexture, fionaTexture, toiletTexture, skyboxCubeMap));
+	scenes.push_back(new TerrainScene(terrainModel, treeModel, skyboxModel, loginModel, clockModel, sphereModel,
+		textureLitShader, treeShader, skyboxShader, loginShader, clockShader, phongShader, orangeBallShader, grassTexture, skyboxCubeMap));
+	scenes.push_back(new BezierScene(carModel, wallModel, plainModel, skyboxModel, loginModel,
+		textureLitShader, groundShader, skyboxShader, loginShader,
+		carTexture, wallTexture, grassTexture, skyboxCubeMap));
 	scenes.push_back(new ClassScene(eb408Model, doorModel, whiteboardModel, shrekModel, skyboxModel, loginModel,
-		texturePhongShader, skyboxShader, loginShader,
+		textureLitShader, skyboxShader, loginShader,
 		eb408Texture, doorTexture, whiteboardTexture, shrekTexture, skyboxCubeMap));
 
 	int width, height;

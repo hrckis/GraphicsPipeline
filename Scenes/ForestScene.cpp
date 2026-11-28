@@ -6,6 +6,7 @@
 
 #include "Scenes/ForestScene.h"
 #include "DrawableObject.h"
+#include "Model.h"
 #include "Transformations/TransformationComposite.h"
 #include "Transformations/Translation.h"
 #include "Transformations/Rotation.h"
@@ -14,19 +15,21 @@
 #include "Lights/Light.h"
 #include <cstdio>
 #include <random>
+#include <vector>
 #include <glm/gtc/constants.hpp>
+#include <glm/ext/matrix_transform.hpp>
 
-ForestScene::ForestScene(const Model* treeModel, const Model* bushesModel, const Model* plainModel, const Model* moonModel, const Model* loginModel, const Model* sphereModel,
-	ShaderProgram* treeShader, ShaderProgram* bushShader, ShaderProgram* groundShader, ShaderProgram* basicShader, ShaderProgram* orangeShader, ShaderProgram* loginShader, ShaderProgram* lightSourceShader,
+ForestScene::ForestScene(const Model* treeModel, Model* bushesModel, const Model* plainModel, const Model* moonModel, const Model* loginModel, const Model* sphereModel,
+	ShaderProgram* treeShader, ShaderProgram* grassShader, ShaderProgram* groundShader, ShaderProgram* moonShader, ShaderProgram* orangeBallShader, ShaderProgram* loginShader, ShaderProgram* fireflyShader,
 	const Texture* grassTexture)
 {
 	addShaderProgram(treeShader);
-	addShaderProgram(bushShader);
+	addShaderProgram(grassShader);
 	addShaderProgram(groundShader);
-	addShaderProgram(basicShader);
-	addShaderProgram(orangeShader);
+	addShaderProgram(moonShader);
+	addShaderProgram(orangeBallShader);
 	addShaderProgram(loginShader);
-	addShaderProgram(lightSourceShader);
+	addShaderProgram(fireflyShader);
 
 	getCamera().setPosition(glm::vec3(0.0f, 1.7f, 35.0f));
 
@@ -67,28 +70,30 @@ ForestScene::ForestScene(const Model* treeModel, const Model* bushesModel, const
 		addObject(new DrawableObject(treeModel, treeShader, treeTransformation));
 	}
 
-	for (int i = 0; i < 40; i++)
+	std::vector<glm::mat4> bushMatrices;
+	for (int i = 0; i < 1000; i++)
 	{
 		float x = position(generator);
 		float z = position(generator);
 		float rotation = angle(generator);
 
-		TransformationComposite* bushTransformation = new TransformationComposite();
-		bushTransformation->addTransformation(new Translation(glm::vec3(x, 0.0f, z)));
-		bushTransformation->addTransformation(new Rotation(rotation, glm::vec3(0.0f, 1.0f, 0.0f)));
-		bushTransformation->addTransformation(new Scale(bushScale(generator)));
-		addObject(new DrawableObject(bushesModel, bushShader, bushTransformation));
+		glm::mat4 M = glm::translate(glm::mat4(1.0f), glm::vec3(x, 0.0f, z));
+		M = glm::rotate(M, rotation, glm::vec3(0.0f, 1.0f, 0.0f));
+		M = glm::scale(M, glm::vec3(bushScale(generator)));
+		bushMatrices.push_back(M);
 	}
+	bushesModel->setInstances(bushMatrices);
+	addObject(new DrawableObject(bushesModel, grassShader, new TransformationComposite()));
 
 	TransformationComposite* moonTransformation = new TransformationComposite();
 	moonTransformation->addTransformation(new Translation(moonPosition));
 	moonTransformation->addTransformation(new Scale(3.0f));
-	addObject(new DrawableObject(moonModel, basicShader, moonTransformation));
+	addObject(new DrawableObject(moonModel, moonShader, moonTransformation));
 
 	TransformationComposite* ballTransformation = new TransformationComposite();
 	ballTransformation->addTransformation(new Translation(ballPosition));
 	ballTransformation->addTransformation(new Scale(0.8f));
-	addObject(new DrawableObject(sphereModel, orangeShader, ballTransformation));
+	addObject(new DrawableObject(sphereModel, orangeBallShader, ballTransformation));
 
 	TransformationComposite* loginTransformation = new TransformationComposite();
 	loginTransformation->addTransformation(new Translation(glm::vec3(-2.0f, 22.0f, -15.0f)));
@@ -106,7 +111,7 @@ ForestScene::ForestScene(const Model* treeModel, const Model* bushesModel, const
 		TransformationComposite* fireflyTransformation = new TransformationComposite();
 		fireflyTransformation->addTransformation(fireflyMovement);
 		fireflyTransformation->addTransformation(new Scale(0.1f));
-		DrawableObject* firefly = new DrawableObject(sphereModel, lightSourceShader, fireflyTransformation);
+		DrawableObject* firefly = new DrawableObject(sphereModel, fireflyShader, fireflyTransformation);
 		addMovingObject(firefly);
 
 		Light* fireflyLight = new Light(LightType::Point);

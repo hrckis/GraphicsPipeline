@@ -14,8 +14,8 @@ class Texture;
 
 class ForestScene : public Scene {
 public:
-	ForestScene(const Model* treeModel, const Model* bushesModel, const Model* plainModel, const Model* moonModel, const Model* loginModel, const Model* sphereModel,
-		ShaderProgram* treeShader, ShaderProgram* bushShader, ShaderProgram* groundShader, ShaderProgram* basicShader, ShaderProgram* orangeShader, ShaderProgram* loginShader, ShaderProgram* lightSourceShader,
+	ForestScene(const Model* treeModel, Model* bushesModel, const Model* plainModel, const Model* moonModel, const Model* loginModel, const Model* sphereModel,
+		ShaderProgram* treeShader, ShaderProgram* grassShader, ShaderProgram* groundShader, ShaderProgram* moonShader, ShaderProgram* orangeBallShader, ShaderProgram* loginShader, ShaderProgram* fireflyShader,
 		const Texture* grassTexture);
 
 protected:

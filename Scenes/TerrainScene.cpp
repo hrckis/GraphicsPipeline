@@ -12,20 +12,25 @@
 #include "Transformations/Rotation.h"
 #include "Transformations/Scale.h"
 #include "Transformations/LineMovement.h"
+#include "Transformations/BezierMovement.h"
 #include "Lights/Light.h"
+#include <cstdio>
 #include <random>
 #include <glm/gtc/constants.hpp>
 
-TerrainScene::TerrainScene(const Model* terrainModel, const Model* treeModel, const Model* skyboxModel, const Model* loginModel, const Model* clockModel,
-	ShaderProgram* terrainShader, ShaderProgram* treeShader, ShaderProgram* skyboxShader, ShaderProgram* loginShader, ShaderProgram* clockShader,
+TerrainScene::TerrainScene(const Model* terrainModel, const Model* treeModel, const Model* skyboxModel, const Model* loginModel, const Model* clockModel, const Model* sphereModel,
+	ShaderProgram* textureLitShader, ShaderProgram* treeShader, ShaderProgram* skyboxShader, ShaderProgram* loginShader, ShaderProgram* clockShader,
+	ShaderProgram* phongShader, ShaderProgram* orangeBallShader,
 	const Texture* grassTexture, const CubeMap* skyboxCubeMap)
 	: treeModel(treeModel), treeShader(treeShader)
 {
-	addShaderProgram(terrainShader);
+	addShaderProgram(textureLitShader);
 	addShaderProgram(treeShader);
 	addShaderProgram(skyboxShader);
 	addShaderProgram(loginShader);
 	addShaderProgram(clockShader);
+	addShaderProgram(phongShader);
+	addShaderProgram(orangeBallShader);
 
 	getCamera().setPosition(glm::vec3(0.0f, 6.2f, 30.0f));
 
@@ -36,7 +41,7 @@ TerrainScene::TerrainScene(const Model* terrainModel, const Model* treeModel, co
 
 	setSkybox(new Skybox(skyboxModel, skyboxShader, skyboxCubeMap));
 
-	DrawableObject* terrain = new DrawableObject(terrainModel, terrainShader, new Scale(0.5f), grassTexture);
+	DrawableObject* terrain = new DrawableObject(terrainModel, textureLitShader, new Scale(0.5f), grassTexture);
 	addObject(terrain);
 	terrainID = terrain->getID();
 
@@ -80,12 +85,53 @@ TerrainScene::TerrainScene(const Model* terrainModel, const Model* treeModel, co
 	lyingClockTransformation->addTransformation(new Rotation(glm::pi<float>(), glm::vec3(0.0f, 1.0f, 0.0f)));
 	lyingClockTransformation->addTransformation(new Scale(glm::vec3(-1.0f, 1.0f, 1.0f)));
 	addObject(new DrawableObject(clockModel, clockShader, lyingClockTransformation));
+
+	std::vector<glm::vec3> points = { glm::vec3(-8.0f, 3.0f, 15.0f), glm::vec3(-4.0f, 9.0f, 5.0f),
+	                                  glm::vec3(4.0f, 9.0f, 5.0f),   glm::vec3(8.0f, 3.0f, 15.0f) };
+
+	bezier = new BezierMovement(points, 0.2f);
+	TransformationComposite* ballTransformation = new TransformationComposite();
+	ballTransformation->addTransformation(bezier);
+	ballTransformation->addTransformation(new Scale(0.5f));
+	addObject(new DrawableObject(sphereModel, phongShader, ballTransformation));
+
+	for (int i = 0; i < (int)points.size(); i++)
+	{
+		Translation* translation = new Translation(points[i]);
+		TransformationComposite* pointTransformation = new TransformationComposite();
+		pointTransformation->addTransformation(translation);
+		pointTransformation->addTransformation(new Scale(0.2f));
+		DrawableObject* point = new DrawableObject(sphereModel, orangeBallShader, pointTransformation);
+		addObject(point);
+
+		pointTranslations.push_back(translation);
+		pointIDs.push_back(point->getID());
+	}
 }
 
 void TerrainScene::placeModel(const glm::vec3& position, int id)
 {
+	for (int i = 0; i < (int)pointIDs.size(); i++)
+	{
+		if (id == pointIDs[i])
+		{
+			selectedPoint = i;
+			printf("Control point %d selected\n", i);
+			return;
+		}
+	}
+
 	if (id != terrainID)
 		return;
+
+	if (selectedPoint != -1)
+	{
+		bezier->setPoint(selectedPoint, position);
+		pointTranslations[selectedPoint]->setOffset(position);
+		printf("Control point %d moved\n", selectedPoint);
+		selectedPoint = -1;
+		return;
+	}
 
 	TransformationComposite* treeTransformation = new TransformationComposite();
 	treeTransformation->addTransformation(new Translation(position));
